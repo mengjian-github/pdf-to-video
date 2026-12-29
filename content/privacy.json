@@ -1,42 +1,45 @@
 {
-  "title": "Privacy — PDF to Video",
-  "description": "Your PDF never leaves your device. PDF to Video converts files in your browser, stores nothing, and runs no analytics on your content.",
-  "h1": "Privacy",
-  "heroText": "",
+  "title": "Privacy Policy — PDF to Video",
+  "description": "Privacy Policy for PDF to Video: data practices, commitments, and how to reach the operator.",
+  "h1": "Privacy Policy",
+  "heroText": "This page states the privacy policy for PDF to Video. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "no-upload",
-      "title": "Your file never leaves your device",
-      "body": "PDF to Video works in your browser. When you open a PDF, it is read and rendered locally, page by page, and the finished mp4 video is written on your device. There is no upload step, no server that receives your file, and no copy retained anywhere."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-we-store",
-      "title": "What the site stores",
-      "body": "The site keeps no record of your files, your settings or your results. There are no accounts, so there is nothing tied to you. A few preferences, such as the seconds per page you last chose, are kept on your device only, and clearing your browser data removes them."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings). No other party receives it."
     },
     {
-      "id": "cookies",
-      "title": "Cookies and analytics",
-      "body": "The site runs no analytics on your content and no tracking cookies. Details of the small set of cookies that exist are on the [cookies page](/cookies/). Questions go through the [contact form](/contact/)."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "PDF to Video",
-        "item": "https://pdftovideo.net/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Privacy",
-        "item": "https://pdftovideo.net/privacy/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-29"
   }
 }

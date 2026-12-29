@@ -1341,7 +1341,7 @@
     "title": "Legal",
     "links": [
       {
-        "label": "Privacy",
+        "label": "Privacy Policy",
         "href": "/privacy/"
       },
       {
@@ -1349,7 +1349,7 @@
         "href": "/terms/"
       },
       {
-        "label": "Cookies",
+        "label": "Cookie Policy",
         "href": "/cookies/"
       }
     ]

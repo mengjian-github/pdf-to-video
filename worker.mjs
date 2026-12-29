@@ -202,6 +202,13 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // The site's own API routes (contact form, aggregate events) run before
+    // the assets layer, which would otherwise answer /api/* with the 404 page.
+    if (new URL(request.url).pathname.startsWith("/api/")) {
+      const { handleSiteApi } = await import("./backend/contact.mjs");
+      const apiResponse = await handleSiteApi(request, env);
+      if (apiResponse) return apiResponse;
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

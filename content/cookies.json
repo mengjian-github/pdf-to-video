@@ -1,37 +1,25 @@
 {
-  "title": "Cookies — PDF to Video",
-  "description": "PDF to Video sets no tracking cookies. Only small local preferences, such as your last seconds per page, are stored on your device.",
-  "h1": "Cookies",
-  "heroText": "",
+  "title": "Cookie Policy — PDF to Video",
+  "description": "Cookie Policy for PDF to Video: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for PDF to Video. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "no-tracking",
-      "title": "No tracking cookies",
-      "body": "This site sets no advertising or tracking cookies and runs no third-party analytics. The cookies that exist remember small choices you made, such as the seconds per page you last set or the playback position in the demo. They never leave your browser and carry no identifier we can read."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "control",
-      "title": "Your control",
-      "body": "Clearing your browser's site data removes everything this site has stored. Doing so changes nothing about the tool: the work runs in your browser, and preferences are re-created only when you set them again. See the [privacy page](/privacy/) for the full picture, or write through the [contact form](/contact/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "PDF to Video",
-        "item": "https://pdftovideo.net/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Cookies",
-        "item": "https://pdftovideo.net/cookies/"
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-29"
   }
 }
