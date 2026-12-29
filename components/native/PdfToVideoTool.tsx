@@ -20,7 +20,7 @@ type Bench = {
   error: string | null;
   progress: number;
   stage: string;
-  result: { url: string; seconds: number; audio: boolean; name: string } | null;
+  result: { url: string; seconds: number; codec: string | null; name: string } | null;
 };
 
 type Narration = { name: string; duration: number };
@@ -398,45 +398,105 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
     }
     cancelRef.current = false;
     const nBuf = narrationRef.current;
-    const useAudio = narration !== null && nBuf !== null && nBuf.duration > 0.05 && AE !== undefined;
+    const useAudio = narration !== null;
     const pageSecs = keep.map((n) => secs(n));
     const sum = pageSecs.reduce((a, b) => a + b, 0);
-    const fit = useAudio && narrationMode === "fit-video-to-audio" && nBuf !== null;
+    const fit = useAudio && narrationMode === "fit-video-to-audio" && nBuf !== null && nBuf.duration > 0.05;
     const durations = fit ? pageSecs.map((s) => (s / sum) * nBuf.duration) : pageSecs;
     const videoSeconds = durations.reduce((a, b) => a + b, 0);
+    const aBuf =
+      nBuf !== null && nBuf.duration > 0.05
+        ? nBuf
+        : new AudioBuffer({ length: Math.max(1, Math.ceil(videoSeconds * 48000)), sampleRate: 48000, numberOfChannels: 2 });
     setBench({ state: "working", error: null, progress: 2, stage: useAudio ? t.stageAudio : t.stageEncoding, result: null });
     let muxError: unknown = null;
     try {
       const { Muxer, ArrayBufferTarget } = await import("mp4-muxer");
       const audioCfg = { codec: AUDIO_CODEC, sampleRate: 48000, numberOfChannels: 2, bitrate: 128_000 };
-      const audioSupported = useAudio && AE ? (await AE.isConfigSupported(audioCfg)).supported : false;
+      let audioCodec: "aac" | "opus" | null = null;
+      let wasmAac: import("@audio/encode-aac").StreamEncoder | null = null;
+      if (useAudio) {
+        audioCodec = AE && (await AE.isConfigSupported(audioCfg)).supported ? "aac" : null;
+        if (!audioCodec) {
+          try {
+            const { default: makeAac } = await import("@audio/encode-aac");
+            wasmAac = await makeAac({ sampleRate: 48000, channels: 2, bitrate: 128 });
+            audioCodec = "aac";
+          } catch {
+            wasmAac = null;
+            audioCodec = AE && (await AE.isConfigSupported({ ...audioCfg, codec: "opus" })).supported ? "opus" : null;
+          }
+        }
+      }
       const muxer = new Muxer({
         target: new ArrayBufferTarget(),
         fastStart: "in-memory",
         video: { codec: "avc", width: OUT_W, height: OUT_H },
-        audio: audioSupported ? { codec: "aac", sampleRate: 48000, numberOfChannels: 2 } : undefined,
+        audio: audioCodec ? { codec: audioCodec, sampleRate: 48000, numberOfChannels: 2 } : undefined,
       });
-      let aacUsed = false;
-      if (audioSupported && nBuf) {
+      if (audioCodec && aBuf) {
         const off = new OfflineAudioContext({
           numberOfChannels: 2,
-          length: Math.max(1, Math.ceil(nBuf.duration * 48000)),
+          length: Math.max(1, Math.ceil(Math.max(aBuf.duration, videoSeconds) * 48000)),
           sampleRate: 48000,
         });
         const src = off.createBufferSource();
-        src.buffer = nBuf;
+        src.buffer = aBuf;
         src.connect(off.destination);
         src.start();
         const rendered = await off.startRendering();
         const chL = rendered.getChannelData(0);
         const chR = rendered.numberOfChannels > 1 ? rendered.getChannelData(1) : chL;
+        if (wasmAac) {
+          // FFmpeg WASM emits ADTS frames: split them and mux raw AAC with the ASC.
+          const freqIdx = 3; // 48 kHz
+          const bits = (2 << 11) | (freqIdx << 7) | (2 << 3); // AAC-LC, stereo
+          const asc = new Uint8Array([(bits >> 8) & 0xff, bits & 0xff]);
+          let metaSent = false;
+          let frame = 0;
+          const AAC_FRAME = 48000;
+          const push = (adts: Uint8Array) => {
+            let off = 0;
+            while (off + 7 <= adts.length && (adts[off] & 0xff) === 0xff && (adts[off + 1] & 0xf6) === 0xf0) {
+              const len = ((adts[off + 3] & 0x03) << 11) | (adts[off + 4] << 3) | (adts[off + 5] >> 5);
+              if (len < 7 || off + len > adts.length) break;
+              const hdr = (adts[off + 1] & 0x01) === 0 ? 9 : 7;
+              muxer.addAudioChunkRaw(
+                adts.subarray(off + hdr, off + len),
+                "key",
+                Math.round((frame * 1024 * 1e6) / 48000),
+                Math.round((1024 * 1e6) / 48000),
+                metaSent
+                  ? undefined
+                  : { decoderConfig: { codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 2, description: asc } },
+              );
+              metaSent = true;
+              frame++;
+              off += len;
+            }
+          };
+          for (let i = 0; i < chL.length; i += AAC_FRAME) {
+            if (cancelRef.current) throw new DOMException("cancelled", "AbortError");
+            const n = Math.min(AAC_FRAME, chL.length - i);
+            const out = await wasmAac.encode([chL.subarray(i, i + n), chR.subarray(i, i + n)]);
+            if (out.length) push(out);
+            setBench((b) =>
+              b.state === "working"
+                ? { ...b, progress: 3 + (i / Math.max(1, chL.length)) * 9, stage: t.stageAudio }
+                : b,
+            );
+          }
+          const tail = await wasmAac.flush();
+          wasmAac.free();
+          if (tail.length) push(tail);
+        } else {
         const audioEnc = new AE({
           output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
           error: (e) => {
             muxError = e;
           },
         });
-        audioEnc.configure(audioCfg);
+        audioEnc.configure({ ...audioCfg, codec: audioCodec });
         const CHUNK = 4800;
         for (let i = 0; i < chL.length; i += CHUNK) {
           if (cancelRef.current) throw new DOMException("cancelled", "AbortError");
@@ -463,7 +523,7 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
         }
         await audioEnc.flush();
         audioEnc.close();
-        aacUsed = true;
+        }
       }
       const videoEnc = new VE({
         output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
@@ -531,7 +591,7 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
         error: null,
         progress: 100,
         stage: "",
-        result: { url, seconds: Math.round(videoSeconds * 100) / 100, audio: aacUsed, name: `${base}.mp4` },
+        result: { url, seconds: Math.round(videoSeconds * 100) / 100, codec: audioCodec, name: `${base}.mp4` },
       });
       resultSigRef.current = sig;
     } catch (e) {
@@ -755,14 +815,16 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
         </div>
       </details>
 
-      <div className="pv-actions">
+      <div className="pv-actions capability-actions">
         <button
           type="button"
           data-primary
-          className="pv-primary"
-          aria-disabled={!ready}
+          className="pv-primary primary"
+          aria-disabled={!ready && bench.state !== "error"}
           aria-busy={bench.state === "working"}
-          onClick={() => void exportVideo()}
+          onClick={() => {
+            if (ready) void exportVideo();
+          }}
         >
           {pages.length === 0 ? t.notReady : t.exportMp4}
         </button>
@@ -800,7 +862,12 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
         <p className="pv-result-title">{t.resultTitle}</p>
         <p className="pv-result-line">
           {bench.result.seconds} {t.secondsUnit} ·{" "}
-          {bench.result.audio ? t.resultHasAudio : t.resultSilent}
+          {bench.result.codec === "aac"
+            ? t.resultAudioAac
+            : bench.result.codec === "opus"
+              ? t.resultAudioOpus
+              : t.resultSilent}{" "}
+          {reverse ? t.summaryReversed : t.summaryOriginal}
         </p>
         <a className="pv-primary pv-download" href={bench.result.url} download={bench.result.name}>
           {t.downloadMp4}

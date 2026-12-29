@@ -33,7 +33,7 @@ const primary = {
   removeFromVideo: "Remove page",
   restorePage: "Bring back page",
   secondsLabel: "Default seconds per page",
-  secondsUnit: "s",
+  secondsUnit: "seconds",
   secondsWord: "seconds",
   totalLabel: "Total video length",
   orderSummaryPages: "Keeping",
@@ -84,7 +84,8 @@ const primary = {
   // Result
   resultTitle: "Your MP4 is ready",
   resultVerified: "Verified MP4",
-  resultHasAudio: "with narration audio (AAC)",
+  resultAudioAac: "with AAC audio",
+  resultAudioOpus: "with Opus audio",
   resultSilent: "silent video",
   resultNote: "The exported file stays on your device.",
   resultStale: "You changed the pages or settings since this export. Export again for the new result.",
