@@ -138,9 +138,6 @@ export default function HomePage({ content, config }: NativeRouteProps): ReactNo
         </div>
       </main>
       <SiteFooter config={config} />
-      {content.schema ? (
-        <script type="application/ld+json">{JSON.stringify(content.schema)}</script>
-      ) : null}
     </>
   );
 }

@@ -68,11 +68,6 @@ export function DocBody({ content }: { content: NativeRouteProps["content"] }): 
           <Link href="/#tool">PDF to Video tool</Link>.
         </p>
       </footer>
-      {content.schema ? (
-        <script type="application/ld+json">
-          {JSON.stringify(content.schema)}
-        </script>
-      ) : null}
     </>
   );
 }

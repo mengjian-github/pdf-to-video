@@ -227,7 +227,9 @@
    a floating bar at the feature width, inside the page gutters. */
 .ss-header.pv-header {
   box-sizing: border-box;
-  inline-size: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
+  /* wider than the feature container so the bar's inner padding (22px)
+     brings its text edge back onto the shared content edge */
+  inline-size: min(calc(var(--ss-feature) + 44px), 100% - 2 * var(--ss-gutter));
   margin-inline: auto;
   margin-block: 10px;
   padding: 8px 22px;
@@ -257,6 +259,7 @@
 .pv-brand-name { font-weight: 700; font-size: 1.05rem; white-space: normal; line-height: 1.15; max-width: 12ch; }
 .pv-header-cta { margin-inline-start: auto; flex: none; }
 @media (max-width: 640px) {
+  .ss-header.pv-header { inline-size: 100%; margin-inline: 0; border-radius: 0; padding: 8px 16px; }
   .ss-header-row { flex-wrap: wrap; row-gap: 6px; }
   [data-chrome="site"] .pv-header .ss-header-row > .ss-header-nav {
     display: flex; order: 3; flex-basis: 100%; justify-content: center;

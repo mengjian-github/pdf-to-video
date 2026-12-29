@@ -54,11 +54,6 @@ export default function ContactPage({ content, config }: NativeRouteProps): Reac
             Ready to try again? <Link href="/#tool">Convert a PDF to video</Link>.
           </p>
         </footer>
-        {content.schema ? (
-          <script type="application/ld+json">
-            {JSON.stringify(content.schema)}
-          </script>
-        ) : null}
       </main>
       <SiteFooter config={config} />
     </div>
