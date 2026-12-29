@@ -1,0 +1,60 @@
+{
+  "title": "Support — PDF to Video",
+  "description": "How to report a problem, request a feature or ask about privacy on PDF to Video. What to include so we can help, and what to expect.",
+  "h1": "Support",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "What to write about",
+      "body": "Use the form on our [contact page](/contact/) for anything about PDF to Video. Most messages fall into one of the kinds below. Whichever it is, tell us the browser you used and roughly when, so we can look at the right thing.",
+      "items": [
+        {
+          "title": "The tool failed",
+          "body": "Include what you saw: the message on screen, the step it stopped at, and your browser. If a file failed to load, say its page count and whether the pages are scanned pages or selectable text."
+        },
+        {
+          "title": "A downloaded file looks wrong",
+          "body": "Say which check failed for you: the mp4 video would not play, the total duration did not match the seconds per page you set, the last frame is missing, or the audio is silent. Name the player or app you played it in."
+        },
+        {
+          "title": "A feature request",
+          "body": "Describe the job you want done, not just the control you expected. Real examples: keeping reversed page order, longer total duration, or a different way to trim audio to video when narration runs past the last page."
+        },
+        {
+          "title": "A privacy or deletion question",
+          "body": "Ask about anything on the [privacy page](/privacy/). Nothing is uploaded here, so there is no stored copy of your file to delete, but we answer questions about what does leave your device."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What we cannot help with",
+      "body": "Password protection is a real limit: a locked PDF cannot be read by the tool, and we cannot remove the password for you, even when you own the file. Remove the password in the app that created the PDF, then convert it. We also cannot recover a file or a finished mp4 video after you leave the page, because nothing is kept."
+    },
+    {
+      "id": "before-you-write",
+      "title": "Check the basics first",
+      "body": "Most failures have a known cause. Make sure you use a current desktop browser such as Chrome or Edge: the work runs in your browser, and older browsers lack the codecs an H.264 export needs. Try the built-in sample PDF once: if the sample converts but your file does not, the problem is in the file, and your message should say so."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "PDF to Video",
+        "item": "https://pdftovideo.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Support",
+        "item": "https://pdftovideo.net/support/"
+      }
+    ]
+  }
+}

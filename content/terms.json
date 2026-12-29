@@ -1,0 +1,42 @@
+{
+  "title": "Terms of Use — PDF to Video",
+  "description": "The terms that apply when you use PDF to Video: the service is provided as is, free of charge, and you keep the rights to your files.",
+  "h1": "Terms of Use",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "Using the service",
+      "body": "PDF to Video converts PDF files to video in your browser, free of charge, with no account. You keep all rights to the files you convert and the videos you export. You may use the results for any purpose the underlying documents allow; the site adds no rights to material you do not own."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The service is provided as is. Conversion depends on your device and browser: some files, such as very large documents or PDFs with unusual features, may fail or render imperfectly. Check the result before you rely on it."
+    },
+    {
+      "id": "limits",
+      "title": "Fair use and changes",
+      "body": "Do not use the site to break the law or the rights of others, and do not attempt to disrupt how it runs. The terms apply to everyone who owns and runs the site, an independent project. The service may change; features can be added or removed without notice. Questions go through the [contact page](/contact/). The privacy terms are on the [privacy page](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "PDF to Video",
+        "item": "https://pdftovideo.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Terms of Use",
+        "item": "https://pdftovideo.net/terms/"
+      }
+    ]
+  }
+}

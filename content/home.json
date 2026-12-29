@@ -1,0 +1,288 @@
+{
+  "title": "PDF to Video – Turn a PDF into an MP4 in Your Browser, Free",
+  "description": "Turn a PDF into a video, free. Every page becomes a frame of a real MP4 in your browser — set page order, seconds per page and narration. Nothing is uploaded.",
+  "h1": "PDF to Video — turn pages into an MP4 in your browser",
+  "heroText": "PDF to Video turns every page of a PDF into a real MP4, in the order and pace you choose. Nothing is uploaded: the file is read, rendered and encoded on your own device, and the finished video is a genuine H.264 MP4 with AAC audio when you add narration. It is free, needs no account, and an editable three-page sample is built in — drag in a PDF or press \"Try a sample\" to see the whole flow.",
+  "ctas": [
+    {
+      "label": "Export MP4",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Try a sample",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "This pdf to video job runs in five steps, and none of them sends your file anywhere. Each step shows its real state: loading, editing, encoding, done or a clear error.",
+      "steps": [
+        {
+          "title": "Open a PDF",
+          "body": "Drag a PDF onto the page or browse for it. The pages render on your device using a bundled open-source PDF renderer, so selectable text, scanned pages and rotated pages all come through exactly as they look in your reader. No sign-up, no upload, no waiting in a queue. If you have no file at hand, the built-in sample loads a three-page demo you can edit and export right away. Everything stays on your machine while you work on it."
+        },
+        {
+          "title": "Set the order and the pages",
+          "body": "The page rail shows every page as a large thumbnail in its current order. Drag thumbnails to reorder, remove the ones you do not want, or flip the whole sequence if a document needs to play backwards. A page range keeps only the pages you name, so a 60-page PDF can become a 6-page video without editing the file itself."
+        },
+        {
+          "title": "Choose seconds per page",
+          "body": "Give each page its own duration, or set one value for all of them and adjust individual pages afterwards. The total duration updates as you type: three pages at 2, 3 and 4 seconds add up to 9 seconds, and the counter says so before you export. Nothing is estimated behind your back."
+        },
+        {
+          "title": "Add narration (optional)",
+          "body": "Pick a local audio file for narration and the tool tells you up front whether it will fit the video to the audio or trim the audio to the video, and by exactly how many seconds. When narration is included, the exported MP4 carries an AAC audio track. Skip this step and you get a silent video."
+        },
+        {
+          "title": "Export and check",
+          "body": "Exporting encodes every rendered page into an H.264 video stream and packages it into a real MP4 container. The tool checks your browser's codec support before it starts, shows honest progress, and can cancel or retry. When the download finishes, the file is read back and verified: first and last frames decode, the duration matches what you set, and the audio track is present when you asked for one. If your device cannot produce MP4, the tool says so plainly instead of handing you a renamed file in another format."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Everything you control before the export",
+      "body": "One panel holds the controls the job actually needs; a pdf to video conversion needs no more than these five. Each change applies immediately and invalidates any earlier download, so you can never grab a stale file that no longer matches the document.",
+      "items": [
+        {
+          "title": "Page order",
+          "body": "Drag thumbnails into any sequence, delete pages, or reverse the whole deck. The rail always reflects the order the video will play in."
+        },
+        {
+          "title": "Page range",
+          "body": "Enter a range like 3–8 to keep those pages and drop the rest. Ranges, deletions and reordering can be combined."
+        },
+        {
+          "title": "Seconds per page",
+          "body": "Set a default pace, then give any page its own duration. Slow down a title page, speed past a divider."
+        },
+        {
+          "title": "Total duration",
+          "body": "A live counter sums the per-page durations, so 2 + 3 + 4 seconds reads as 9 seconds before you commit."
+        },
+        {
+          "title": "Fit and letterbox",
+          "body": "Mixed page sizes are fitted into the frame with letterboxing, never cropped. No text is cut off at an edge because one page was wider than another."
+        }
+      ]
+    },
+    {
+      "id": "narration",
+      "title": "Narration that fits, not fights",
+      "body": "Bring your own audio file and choose the rule: fit video to audio, or trim audio to video. The tool shows the resulting length before you export, and the seconds it adds or removes are exact, not approximate — the pdf to video length is settled by that one decision.",
+      "items": [
+        {
+          "title": "Fit video to audio",
+          "body": "Page durations stretch so the video ends with your narration. Useful when a recorded voice-over sets the pace and the pages should follow it."
+        },
+        {
+          "title": "Trim audio to video",
+          "body": "Your page durations win, and the audio is cut to match. Useful when the deck's pacing is fixed and the recording runs long."
+        }
+      ]
+    },
+    {
+      "id": "fidelity",
+      "title": "Your pages, exactly as they look",
+      "body": "The video is a faithful recording of your document, not a reinterpretation of it. Fidelity is what separates this pdf to video tool from ones that rebuild your document as new slides.",
+      "items": [
+        {
+          "title": "Selectable text",
+          "body": "Text pages render crisply at video resolution, with the same typefaces the PDF carries. Fonts are bundled locally, so characters do not fall back to a default look."
+        },
+        {
+          "title": "Scanned pages",
+          "body": "Scanned pages are images inside the PDF, and they come through at their stored resolution. A document that mixes scanned and digital pages works in one pass."
+        },
+        {
+          "title": "Rotated pages",
+          "body": "A page stored sideways plays sideways-corrected, the way your PDF reader shows it. Rotation metadata is honoured per page, not globally."
+        },
+        {
+          "title": "Never cropped",
+          "body": "Letter, A4, square or odd-sized pages are fitted with letterbox margins. The trade is a small margin instead of missing text, always."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "No upload. That is the whole policy.",
+      "body": "Your PDF and any narration file never leave your device. That is possible because this pdf to video converter does its rendering, encoding and packaging in your browser, and there are no third-party analytics scripts watching the page. Read the full [privacy](/privacy/) page for what that means in detail, or the [terms](/terms/) for the ground rules of using the site."
+    },
+    {
+      "id": "limits",
+      "title": "What this tool does not do",
+      "body": "Saying the limits plainly is part of the deal. A pdf to video export has real hardware and format limits, and every one we know of is named here so you can decide before spending time on a file the tool cannot serve.",
+      "items": [
+        {
+          "title": "Password-protected PDFs",
+          "body": "A PDF that asks for a password to open cannot be read here. Remove the protection in your PDF reader first, then bring the file back."
+        },
+        {
+          "title": "Malformed or oversized files",
+          "body": "A corrupt or extremely large PDF fails with a clear message instead of a half-finished export. Very long documents take longer to render and may run out of memory on small devices."
+        },
+        {
+          "title": "Codec support varies",
+          "body": "H.264 MP4 export depends on the encoders your browser ships. The tool checks before it starts and refuses politely on devices that cannot produce MP4 — it will never hand you a WebM file renamed to MP4. Recent desktop Chrome or Edge have the strongest support; a [support](/support/) page lists what has been tested."
+        },
+        {
+          "title": "Slower on phones",
+          "body": "A phone can finish the job, but rendering and encoding large documents takes noticeably longer than on a desktop, and very big files may not fit in memory."
+        },
+        {
+          "title": "Not a video editor",
+          "body": "There are no transitions, animations, captions, templates or generated voice-overs. The output is your pages, played in order. If you want a tool that rewrites your document into a narrated presentation, that is a different product."
+        }
+      ]
+    },
+    {
+      "id": "who-for",
+      "title": "Who this is for",
+      "body": "Teachers turning lecture notes into videos, small businesses looping a menu or catalogue on a screen, and anyone who needs a playable MP4 of a document they already have. If your job is turning a PDF to video exactly as laid out, this is the tool; if you want a script written and a voice generated for you, the subscription platforms below are the ones selling that. Those tools rewrite your content and read it back to you: [Synthesia](https://synthesia.io/pricing), for example, sells plans built around generated avatars and scripts (as of 29 December 2026). Desktop converters such as [CoolUtils](https://coolutils.com/) charge about $39.90 for a licence (as of 29 December 2026) and need an install. Here the document is never rewritten, never uploaded, and the export costs nothing.",
+      "items": [
+        {
+          "title": "Free, with no catch to find later",
+          "body": "Every control on this page is free. There is no account, no watermark, no export cap and no paid tier waiting at the end. If a question about how the site is run is not answered here, the [contact](/contact/) page takes messages."
+        }
+      ]
+    },
+    {
+      "id": "compatibility",
+      "title": "Where the finished file plays",
+      "body": "An H.264 MP4 is the format every mainstream device understands, which is why this pdf to video tool commits to it. The file drops straight into the places a document video usually needs to go, without a second conversion.",
+      "items": [
+        {
+          "title": "Local playback",
+          "body": "Play it in the default video app on Windows or macOS, in VLC, or straight from your downloads folder. No codec pack or extra player is needed, because H.264 is built into the operating system itself."
+        },
+        {
+          "title": "Video platforms",
+          "body": "Video platforms accept H.264 MP4 uploads directly, so a deck exported here uploads like any phone recording. Silent exports work the same as narrated ones."
+        },
+        {
+          "title": "Slides and screens",
+          "body": "Insert the file into slides, loop it on a lobby or trade-show display, or attach it to an email under most providers' size limits. A short deck of a few pages exports at only a few megabytes."
+        },
+        {
+          "title": "Messaging",
+          "body": "Send it by messaging app like any other video. The recipient needs nothing but a phone to watch it, which is usually why the document became a video in the first place."
+        }
+      ]
+    },
+    {
+      "id": "pacing",
+      "title": "Choosing seconds per page",
+      "body": "How long each page stays on screen decides whether the video informs or irritates. It is the one creative decision in a pdf to video export, and a few rules of thumb keep the pacing honest.",
+      "items": [
+        {
+          "title": "Match the reading speed",
+          "body": "Comfortable reading runs roughly 200–250 words a minute. Count the words on your densest page, divide, and add a second of slack; a 400-word page needs about two minutes to be read fully, or you trim the text down instead."
+        },
+        {
+          "title": "Give covers and dividers less",
+          "body": "A title, a section divider or a full-page chart earns 2–4 seconds: long enough to register, short enough not to stall. Set a fast default and slow down only the pages that carry a headline."
+        },
+        {
+          "title": "Let the voice decide",
+          "body": "When the narration speaks over a page, the page should last as long as the sentence about it. Fit video to audio handles the arithmetic; you only check the result sounds unhurried."
+        },
+        {
+          "title": "Looping versus presenting",
+          "body": "Screen-loop menus and signage want short, even durations — 3 or 4 seconds on every page — so the loop never feels jerky. Narrated explainers live at the other end, with uneven pacing that follows the script."
+        }
+      ]
+    },
+    {
+      "id": "narration-prep",
+      "title": "Preparing a narration file",
+      "body": "A clear recording beats an expensive one. Any voice memo recorded quietly on a phone works, and the tool reads the common audio formats browsers can decode, including MP3, M4A and WAV files saved locally.",
+      "items": [
+        {
+          "title": "Record it clean",
+          "body": "Record in a quiet room, hold the microphone at a steady distance and leave a half-second of silence before you start speaking. That pause stops the first word being clipped when the track begins."
+        },
+        {
+          "title": "One narration per video",
+          "body": "One track per export. If a document needs two languages, export twice with a different file each time — the video timing stays identical, only the audio changes."
+        },
+        {
+          "title": "Check the numbers it shows",
+          "body": "The panel states the fit or trim decision and the exact seconds involved before you export, so a track running 1.3 seconds long is corrected visibly rather than cut invisibly."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Who converts documents today",
+      "body": "Different visitors reach this page with different files, and the same honest flow serves each one. Seeing your case named helps you skip the sections that do not apply to you.",
+      "items": [
+        {
+          "title": "Teaching material",
+          "body": "A teacher's handout, an exam paper or lecture slides become a video students can pause and replay on a phone. Confidential material never leaves the school's machines."
+        },
+        {
+          "title": "Small-business collateral",
+          "body": "Real-estate listings, product sheets and price lists exported once and reused in messages, on a screen in the shop, or as a social clip. Updating a price means editing one page duration and exporting again."
+        },
+        {
+          "title": "Internal documentation",
+          "body": "An onboarding handbook or process document handed to a new colleague as a narrated walkthrough, recorded once by whoever knows it best."
+        },
+        {
+          "title": "Confidential documents",
+          "body": "A client's contract or a patient form that upload-based converters would email to a stranger is processed entirely on your own laptop, then gone when the tab closes."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready when your file is",
+      "body": "The tool at the top of this page is the whole product: load a PDF or the sample, set the pace, export the MP4. When a file fails or a question stays open, the [support](/support/) page is the next stop."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my PDF uploaded to a server?",
+      "answer": "No. The file is read with your browser's own file API, rendered and encoded on your device, and the finished MP4 is written straight to your downloads. There is no server that receives documents, no queue, and no analytics script observing your content."
+    },
+    {
+      "question": "What kind of video file do I get?",
+      "answer": "A genuine MP4 with an H.264 video stream, playable in any standard video player or platform that accepts MP4 uploads. When you add narration, the file also carries an AAC audio track. The tool verifies the downloaded file before it reports success, and never renames a WebM file to MP4."
+    },
+    {
+      "question": "Can I set a different duration for each page?",
+      "answer": "Yes. Set one pace for the whole document and then adjust individual pages, or set every page separately. The total duration updates live — three pages at 2, 3 and 4 seconds show as 9 seconds before you export."
+    },
+    {
+      "question": "Does it work with scanned or rotated pages?",
+      "answer": "Yes. Scanned pages come through as the images stored inside the PDF, and pages saved with a rotation play the way your PDF reader displays them. Mixed page sizes are letterboxed, never cropped, so no text is cut off."
+    },
+    {
+      "question": "My PDF is password-protected. Will it open?",
+      "answer": "No. A file that requires a password cannot be read here. Open it in your PDF reader, remove the protection, save a copy, and bring that copy back."
+    },
+    {
+      "question": "Why is there no export button on my device?",
+      "answer": "Exporting needs an H.264 encoder in your browser. If your device or browser cannot produce MP4, the button is disabled with a clear reason rather than producing a file in the wrong format. A recent desktop Chrome or Edge is the safest bet, and the support page records which setups have been tested."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PDF to Video",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any (browser-based)",
+    "url": "https://pdftovideo.net/",
+    "description": "Turn every page of a PDF into a downloadable H.264 MP4 in your browser, with per-page durations, page range and optional narration. No upload, no account.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+}

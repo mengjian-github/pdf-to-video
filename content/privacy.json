@@ -1,0 +1,42 @@
+{
+  "title": "Privacy — PDF to Video",
+  "description": "Your PDF never leaves your device. PDF to Video converts files in your browser, stores nothing, and runs no analytics on your content.",
+  "h1": "Privacy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "no-upload",
+      "title": "Your file never leaves your device",
+      "body": "PDF to Video works in your browser. When you open a PDF, it is read and rendered locally, page by page, and the finished mp4 video is written on your device. There is no upload step, no server that receives your file, and no copy retained anywhere."
+    },
+    {
+      "id": "what-we-store",
+      "title": "What the site stores",
+      "body": "The site keeps no record of your files, your settings or your results. There are no accounts, so there is nothing tied to you. A few preferences, such as the seconds per page you last chose, are kept on your device only, and clearing your browser data removes them."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies and analytics",
+      "body": "The site runs no analytics on your content and no tracking cookies. Details of the small set of cookies that exist are on the [cookies page](/cookies/). Questions go through the [contact form](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "PDF to Video",
+        "item": "https://pdftovideo.net/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Privacy",
+        "item": "https://pdftovideo.net/privacy/"
+      }
+    ]
+  }
+}
