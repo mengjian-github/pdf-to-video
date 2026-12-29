@@ -577,6 +577,7 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
           name="source"
           type="file"
           accept="application/pdf,.pdf"
+          data-tool-input="source"
           className="pv-sr-input"
           onChange={(e) => {
             const file = e.target.files?.[0];
@@ -720,6 +721,7 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
             name="narration"
             type="file"
             accept="audio/*"
+            data-tool-input="narration"
             className="pv-sr-input"
             onChange={(e) => {
               const file = e.target.files?.[0];
