@@ -99,7 +99,7 @@
   border-radius: var(--pv-control-radius); font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;
   text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease;
 }
-.pv-primary:hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--pv-cobalt-hover); border-color: var(--pv-cobalt-hover); }
+.pv-primary:hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--pv-cobalt-hover); border-color: var(--pv-cobalt-hover); color: #fff; }
 .pv-primary:active:not(:disabled):not([aria-disabled="true"]) { background-color: var(--pv-cobalt-active); border-color: var(--pv-cobalt-active); }
 .pv-primary[aria-disabled="true"], .pv-primary:disabled { background-color: var(--pv-cobalt-tint); border-color: #A9B9EC; color: var(--accent); cursor: not-allowed; }
 .pv-primary:focus-visible, .pv-ghost:focus-visible { outline: 3px solid var(--pv-ink); outline-offset: 3px; }
