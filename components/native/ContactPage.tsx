@@ -55,10 +55,9 @@ export default function ContactPage({ content, config }: NativeRouteProps): Reac
           </p>
         </footer>
         {content.schema ? (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(content.schema) }}
-          />
+          <script type="application/ld+json">
+            {JSON.stringify(content.schema)}
+          </script>
         ) : null}
       </main>
       <SiteFooter config={config} />

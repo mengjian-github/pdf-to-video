@@ -39,7 +39,7 @@ export function DocBody({ content }: { content: NativeRouteProps["content"] }): 
     <>
       <header className="pv-doc-head">
         <h1>{content.h1}</h1>
-        {content.heroText ? <p className="pv-doc-lede">{content.heroText}</p> : null}
+        {content.heroText ? <p className="pv-doc-lede">{renderCopy(content.heroText)}</p> : null}
       </header>
       {content.sections.map((section) => (
         <DocSection key={section.id} section={section} />
@@ -69,10 +69,9 @@ export function DocBody({ content }: { content: NativeRouteProps["content"] }): 
         </p>
       </footer>
       {content.schema ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(content.schema) }}
-        />
+        <script type="application/ld+json">
+          {JSON.stringify(content.schema)}
+        </script>
       ) : null}
     </>
   );
@@ -116,4 +115,22 @@ export default function DocPage({ content, config, path }: DocPageProps): ReactN
       <SiteFooter config={config} />
     </div>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }
