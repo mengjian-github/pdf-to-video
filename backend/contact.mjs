@@ -38,11 +38,19 @@ async function handleContact(request, env) {
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "invalid_email" }, 400);
   if (!message) return json({ ok: false, error: "empty_message" }, 400);
   if (rateLimited(ipOf(request))) return json({ ok: false, error: "rate_limited" }, 429);
-  await env.DB
-    .prepare("INSERT INTO contact_messages (email, message, path, user_agent) VALUES (?,?,?,?)")
-    .bind(email, message, path, request.headers.get("user-agent")?.slice(0, 300) ?? null)
-    .run();
-  return json({ ok: true });
+  try {
+    await env.DB
+      .prepare("CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL, message TEXT NOT NULL, path TEXT, user_agent TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now')))")
+      .run();
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (email, message, path, user_agent) VALUES (?,?,?,?)")
+      .bind(email, message, path, request.headers.get("user-agent")?.slice(0, 300) ?? null)
+      .run();
+    return json({ ok: true });
+  } catch (err) {
+    console.error("contact storage failed", err);
+    return json({ ok: false, error: "storage_failed" }, 500);
+  }
 }
 
 async function handleEvents(request, env) {

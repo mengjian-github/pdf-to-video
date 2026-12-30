@@ -1,5 +1,5 @@
 -- Contact messages the owner reads, and the kit's aggregate funnel events.
-CREATE TABLE IF NOT EXISTS contact_messages (
+CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT NOT NULL,
   message TEXT NOT NULL,
@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   user_agent TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
-CREATE INDEX IF NOT EXISTS idx_contact_messages_created ON contact_messages (created_at);
+CREATE INDEX IF NOT EXISTS idx_shipsites_contact_messages_created ON shipsite_contact_messages (created_at);
 
 CREATE TABLE IF NOT EXISTS shipsite_events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
