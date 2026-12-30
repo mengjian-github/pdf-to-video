@@ -21,6 +21,16 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+// Platform sign-in and payment relay, mounted first in fetch (before the
+// site's own API dispatch and the static fallback). Both modules are
+// read-only kit rewritten by the build; they answer their own routes when the
+// bridge bindings are present and return null otherwise, so this site's
+// handlers in backend/ serve the same routes as the fallback.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handlePayPlan, handlePayWebhook, fulfillStripeEvent } from "./backend/pay.mjs";
+import { handleAuthApi } from "./backend/auth.mjs";
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -202,9 +212,29 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    // The site's own API routes (contact form, aggregate events) run before
-    // the assets layer, which would otherwise answer /api/* with the 404 page.
+    // Platform sign-in and payment relay first: when the bridge bindings are
+    // present they answer their own routes; unbound they return null and the
+    // site's own handlers below serve the same routes as the fallback.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
+    // The site's own API routes (sign-in fallback, contact form, aggregate
+    // events) run before the assets layer, which would otherwise answer
+    // /api/* with the 404 page.
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      const pathname = new URL(request.url).pathname;
+      if (pathname === "/api/auth/me" || pathname === "/api/auth/logout" || pathname === "/api/auth/config" ||
+          pathname === "/api/auth/google/start" || pathname === "/api/auth/google/callback") {
+        const siteAuth = await handleAuthApi(request, env);
+        if (siteAuth) return siteAuth;
+      }
+      if (pathname === "/api/pay/webhook") {
+        return handlePayWebhook(request, env);
+      }
+      if (pathname === "/api/pay/plan") {
+        return handlePayPlan(request, env);
+      }
       const { handleSiteApi } = await import("./backend/contact.mjs");
       const apiResponse = await handleSiteApi(request, env);
       if (apiResponse) return apiResponse;

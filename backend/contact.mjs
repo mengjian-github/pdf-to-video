@@ -27,7 +27,7 @@ export async function handleSiteApi(request, env) {
 }
 
 async function handleContact(request, env) {
-  if (!env.pdftovideo_db) {
+  if (!env.DB) {
     return json({ ok: false, error: "storage_unavailable" }, 503);
   }
   let body;
@@ -38,7 +38,7 @@ async function handleContact(request, env) {
   if (!EMAIL_RE.test(email)) return json({ ok: false, error: "invalid_email" }, 400);
   if (!message) return json({ ok: false, error: "empty_message" }, 400);
   if (rateLimited(ipOf(request))) return json({ ok: false, error: "rate_limited" }, 429);
-  await env.pdftovideo_db
+  await env.DB
     .prepare("INSERT INTO contact_messages (email, message, path, user_agent) VALUES (?,?,?,?)")
     .bind(email, message, path, request.headers.get("user-agent")?.slice(0, 300) ?? null)
     .run();
@@ -49,14 +49,14 @@ async function handleEvents(request, env) {
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, error: "invalid_body" }, 400); }
   const events = Array.isArray(body) ? body : [body];
-  if (!env.pdftovideo_db) return json({ ok: true });
-  const stmt = env.pdftovideo_db.prepare("INSERT INTO shipsite_events (name, path, props) VALUES (?,?,?)");
+  if (!env.DB) return json({ ok: true });
+  const stmt = env.DB.prepare("INSERT INTO shipsite_events (name, path, props) VALUES (?,?,?)");
   const batch = [];
   for (const e of events.slice(0, 50)) {
     if (!e || typeof e.name !== "string" || !e.name) continue;
     batch.push(stmt.bind(e.name.slice(0, 100), String(e.path ?? "").slice(0, 300) || null, JSON.stringify(e.props ?? {}).slice(0, 2000)));
   }
-  if (batch.length) await env.pdftovideo_db.batch(batch);
+  if (batch.length) await env.DB.batch(batch);
   return json({ ok: true });
 }
 

@@ -1376,6 +1376,7 @@
   "analyticsTags": {
     "ga4": "G-7CYF0Y26BJ",
     "clarity": "100wu61znh6",
+    "gtm": "GTM-PXZBDQ8W",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "pdftovideo.net"
