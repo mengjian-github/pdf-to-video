@@ -78,8 +78,11 @@ export async function fulfillStripeEvent(event, env) {
   const metadata = object.metadata ?? object.subscription_details?.metadata ?? {};
 
   // A notification that names another project (or none) is acknowledged
-  // without any side effect, never granted.
-  if (metadata[PROJECT_META] !== env.SHIPSITE_PROJECT_ID) {
+  // without any side effect, never granted. Refund and subscription-deleted
+  // events carry no checkout metadata; they are matched against this
+  // project's saved orders instead, so nothing outside them is touched.
+  const accountLevel = type === "charge.refunded" || type === "customer.subscription.deleted";
+  if (!accountLevel && metadata[PROJECT_META] !== env.SHIPSITE_PROJECT_ID) {
     return { received: true, ignored: true };
   }
 
@@ -93,7 +96,12 @@ export async function fulfillStripeEvent(event, env) {
   try {
     await dbi.prepare("INSERT INTO shipsite_pay_events (id, provider, type, created_at) VALUES (?, 'stripe', ?, ?)")
       .bind(String(event.id ?? ""), type, new Date().toISOString()).run();
-  } catch {
+  } catch (err) {
+    // Only a real duplicate (primary-key conflict) is answered as one; any
+    // other insert failure means the writes are not safe, so rethrow: the
+    // caller never answers {received:true} before the writes commit.
+    const msg = String((err && err.message) || err);
+    if (!/UNIQUE|constraint|PRIMARY KEY/i.test(msg)) throw err;
     firstDelivery = false;
   }
   if (!firstDelivery) return { received: true, duplicate: true };
