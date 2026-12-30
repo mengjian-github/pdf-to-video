@@ -83,9 +83,9 @@ function safeDestination(raw, origin) {
 
 function unavailable(request, origin, reason) {
   if (isBrowserNavigation(request)) {
-    return new Response(null, { status: 303, headers: { Location: `/?signin=unavailable`, "Cache-Control": "no-store" } });
+    return new Response(null, { status: 302, headers: { Location: `/?sign_in=${encodeURIComponent(reason)}`, "Cache-Control": "no-store" } });
   }
-  return json({ error: reason, configured: false }, 409);
+  return json({ error: reason }, 409);
 }
 
 async function ensureSessionTable(db) {
@@ -174,11 +174,10 @@ async function handleLogout(request, env) {
   return json({ ok: true }, 200, headers);
 }
 
-// GET /api/auth/config — the account area asks what sign-in offers here.
+// GET /api/auth/config — sign-in readiness flag only (owner-accounts.md and
+// components/AccountArea.tsx read sign_in_ready).
 async function handleConfig(request, env) {
-  const credentials = googleCredentials(env);
-  if (!credentials) return json({ configured: false, providers: {} }, 200);
-  return json({ configured: true, providers: { google: { clientId: credentials.clientId } } }, 200);
+  return json({ sign_in_ready: Boolean(googleCredentials(env)) }, 200);
 }
 
 // GET /api/auth/google/start — same-origin Google OAuth when the owner's
@@ -266,14 +265,18 @@ async function handleGoogleCallback(request, env) {
     await db.prepare(
       "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?, ?, ?, ?, ?)",
     ).bind(id, tokenHash, sub, claims.email, expiresAt).run();
-    // The identity table is optional (the auth module owns it when bound);
-    // name/picture stay null without it.
     try {
+      const nowMs = Date.now();
+      const name = typeof claims.name === "string" ? claims.name : null;
+      const picture = typeof claims.picture === "string" ? claims.picture : null;
       await db.prepare(
-        "INSERT INTO shipsite_auth_identities (user_sub, name, picture) VALUES (?, ?, ?) " +
-        "ON CONFLICT (user_sub) DO UPDATE SET name = excluded.name, picture = excluded.picture",
-      ).bind(sub, typeof claims.name === "string" ? claims.name : null, typeof claims.picture === "string" ? claims.picture : null).run();
-    } catch { /* optional identity table */ }
+        "CREATE TABLE IF NOT EXISTS shipsite_auth_identities (sub TEXT PRIMARY KEY, email TEXT NOT NULL, user_sub TEXT NOT NULL, name TEXT, picture TEXT, created_at_ms INTEGER NOT NULL, updated_at_ms INTEGER NOT NULL)",
+      ).run();
+      await db.prepare(
+        "INSERT INTO shipsite_auth_identities (sub, email, user_sub, name, picture, created_at_ms, updated_at_ms) VALUES (?, ?, ?, ?, ?, ?, ?) " +
+        "ON CONFLICT(sub) DO UPDATE SET email = excluded.email, user_sub = excluded.user_sub, name = excluded.name, picture = excluded.picture, updated_at_ms = excluded.updated_at_ms",
+      ).bind(sub, claims.email, sub, name, picture, nowMs, nowMs).run();
+    } catch { /* optional identity table with another schema */ }
   } catch {
     return fail();
   }
