@@ -1375,6 +1375,7 @@
   "footerNote": "PDF to Video is an independent browser tool: free, with no accounts and no file uploads. Video export uses the H.264 encoder your own browser supports.",
   "analyticsTags": {
     "ga4": "G-7CYF0Y26BJ",
+    "clarity": "100wu61znh6",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "pdftovideo.net"

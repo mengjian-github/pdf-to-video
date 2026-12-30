@@ -101,7 +101,7 @@
 }
 .pv-primary:hover:not(:disabled):not([aria-disabled="true"]) { background-color: var(--pv-cobalt-hover); border-color: var(--pv-cobalt-hover); color: #fff; }
 .pv-primary:active:not(:disabled):not([aria-disabled="true"]) { background-color: var(--pv-cobalt-active); border-color: var(--pv-cobalt-active); }
-.pv-primary[aria-disabled="true"], .pv-primary:disabled { background-color: var(--pv-cobalt-tint); border-color: #A9B9EC; color: var(--accent); cursor: not-allowed; }
+.pv-primary[aria-disabled="true"], .pv-primary:disabled { background-color: var(--accent); border-color: var(--pv-cobalt-hover); color: rgba(255, 255, 255, 0.8); cursor: not-allowed; }
 .pv-primary:focus-visible, .pv-ghost:focus-visible { outline: 3px solid var(--pv-ink); outline-offset: 3px; }
 .pv-primary--busy { cursor: progress; }
 .pv-ghost {
@@ -110,6 +110,7 @@
   font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
 }
 .pv-ghost:hover { border-color: var(--accent); color: var(--accent); background-color: var(--pv-cobalt-soft); }
+.pv-actions .pv-ghost { min-height: 52px; }
 .pv-note { font-size: 14px; line-height: 1.5; color: var(--muted); }
 .pv-note--stale { color: var(--pv-danger); font-weight: 600; }
 .pv-progress { margin-top: 6px; }
