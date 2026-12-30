@@ -6,725 +6,290 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "PDF to Video – Turn a PDF into an MP4 in Your Browser, Free",
-    "description": "Turn a PDF into a video, free. Every page becomes a frame of a real MP4 in your browser — set page order, seconds per page and narration. Nothing is uploaded.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Home",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9dddf7813fc15f255ba60f2e99ddb496f96a535a93d9b8cac2df0b01749fb1c5",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:a5acf7c5eacc3bf0fc2195ba500d21c3dbbdc1322dec855f936f50b20a16df60",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/support/",
-    "contentKey": "support",
-    "title": "Support — PDF to Video",
-    "description": "How to report a problem, request a feature or ask about privacy on PDF to Video. What to include so we can help, and what to expect.",
-    "index": true,
-    "canonical": "/support/",
-    "navLabel": "Support",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/support/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "aca56af49c8bca84d40bca0eacc44066b20cea5e9febdc889e5a4d9634e4c5b0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:45d0d9a905fafb1a0c8317e79dfcff59dbc271749da26659dc5dd2db4948be48",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy — PDF to Video",
-    "description": "Your PDF never leaves your device. PDF to Video converts files in your browser, stores nothing, and runs no analytics on your content.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "78b10347844a4cb78d632616109acc3110a55e1bd06b15d5be0109bbd638f80f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3e2ba955de1efc55ee7ea77a5d92da7ccc18c9659803210afcfa5042c2e6f986",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use — PDF to Video",
-    "description": "The terms that apply when you use PDF to Video: the service is provided as is, free of charge, and you keep the rights to your files.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "be3552654ee59afad4b2defe9b4238fee2c0174ea92f5a05274abb3ac3901c0b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:058604ca287b21e7495cb5aebc22933d5a3878dc1d4c68aeba666ac76e5c2cdc",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact — PDF to Video",
-    "description": "Write to PDF to Video through the message form. Tell us what happened, what you expected, and the browser you used.",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "Contact — PDF to Video",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "cb54b7cca36d67ec392eaaacac8040de827c79d7c4bd6e39c0a70cd81417f404",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f65ee5a8ff005b1e51cfa0caa28f3c1386dc39c6eea1e53a6edf3e6958931daf",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies — PDF to Video",
-    "description": "PDF to Video sets no tracking cookies. Only small local preferences, such as your last seconds per page, are stored on your device.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies — PDF to Video",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d11b14f76d3813b034b85065f591bf31d548b89d9db3f088a23a70e9b6602125",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2a6a6ba57baea0f30c110c9a8dfc8e952b10818f23e459e80f5fa14742b26778",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "PDF to Video – Turn a PDF into an MP4 in Your Browser, Free",
+      "description": "Turn a PDF into a video, free. Every page becomes a frame of a real MP4 in your browser — set page order, seconds per page and narration. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9dddf7813fc15f255ba60f2e99ddb496f96a535a93d9b8cac2df0b01749fb1c5",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:a5acf7c5eacc3bf0fc2195ba500d21c3dbbdc1322dec855f936f50b20a16df60",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/support/",
+      "contentKey": "support",
+      "title": "Support — PDF to Video",
+      "description": "How to report a problem, request a feature or ask about privacy on PDF to Video. What to include so we can help, and what to expect.",
+      "index": true,
+      "canonical": "/support/",
+      "navLabel": "Support",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/support/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "aca56af49c8bca84d40bca0eacc44066b20cea5e9febdc889e5a4d9634e4c5b0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:45d0d9a905fafb1a0c8317e79dfcff59dbc271749da26659dc5dd2db4948be48",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy — PDF to Video",
+      "description": "Your PDF never leaves your device. PDF to Video converts files in your browser, stores nothing, and runs no analytics on your content.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "78b10347844a4cb78d632616109acc3110a55e1bd06b15d5be0109bbd638f80f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3e2ba955de1efc55ee7ea77a5d92da7ccc18c9659803210afcfa5042c2e6f986",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use — PDF to Video",
+      "description": "The terms that apply when you use PDF to Video: the service is provided as is, free of charge, and you keep the rights to your files.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "be3552654ee59afad4b2defe9b4238fee2c0174ea92f5a05274abb3ac3901c0b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:058604ca287b21e7495cb5aebc22933d5a3878dc1d4c68aeba666ac76e5c2cdc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — PDF to Video",
+      "description": "Write to PDF to Video through the message form. Tell us what happened, what you expected, and the browser you used.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact — PDF to Video",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "cb54b7cca36d67ec392eaaacac8040de827c79d7c4bd6e39c0a70cd81417f404",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f65ee5a8ff005b1e51cfa0caa28f3c1386dc39c6eea1e53a6edf3e6958931daf",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies — PDF to Video",
+      "description": "PDF to Video sets no tracking cookies. Only small local preferences, such as your last seconds per page, are stored on your device.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies — PDF to Video",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d11b14f76d3813b034b85065f591bf31d548b89d9db3f088a23a70e9b6602125",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2a6a6ba57baea0f30c110c9a8dfc8e952b10818f23e459e80f5fa14742b26778",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "Home",
-    "href": "/"
-  },
-  {
-    "label": "Support",
-    "href": "/support/"
-  }
-],
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Support",
+      "href": "/support/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f4efe3",
-  "surface": "#fdfbf6",
-  "text": "#18233a",
-  "accent": "#1b3fc4",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "how-it-works",
-    "controls",
-    "narration",
-    "fidelity",
-    "limits",
-    "privacy",
-    "who-for",
-    "compatibility",
-    "pacing",
-    "narration-prep",
-    "use-cases",
-    "closing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.28,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1240,
-  "colors": {
     "background": "#f4efe3",
     "surface": "#fdfbf6",
     "text": "#18233a",
     "accent": "#1b3fc4",
-    "secondary": "#e2e8f8",
-    "gradient": {
-      "angle": 180,
-      "from": "#dadadf",
-      "to": "#b3bada"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "how-it-works",
+      "controls",
+      "narration",
+      "fidelity",
+      "limits",
+      "privacy",
+      "who-for",
+      "compatibility",
+      "pacing",
+      "narration-prep",
+      "use-cases",
+      "closing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.28,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1240,
+    "colors": {
+      "background": "#f4efe3",
+      "surface": "#fdfbf6",
+      "text": "#18233a",
+      "accent": "#1b3fc4",
+      "secondary": "#e2e8f8",
+      "gradient": {
+        "angle": 180,
+        "from": "#dadadf",
+        "to": "#b3bada"
+      },
+      "font": "'Source Sans 3', system-ui, sans-serif",
+      "headingFont": "'Schibsted Grotesk', 'Source Sans 3', system-ui, sans-serif"
     },
-    "font": "'Source Sans 3', system-ui, sans-serif",
-    "headingFont": "'Schibsted Grotesk', 'Source Sans 3', system-ui, sans-serif"
-  },
-  "variantDefaults": {
-    "nav": "",
-    "hero": "",
-    "tool": "",
-    "statusStrip": "",
-    "primary": "",
-    "secondary": "",
-    "input": "",
-    "upload": "",
-    "cards": "",
-    "steps": "",
-    "faq": "",
-    "media": ""
-  },
-  "aestheticDirection": "cobalt contact-sheet bench",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.05,
-      "section": 1.1
+    "variantDefaults": {
+      "nav": "",
+      "hero": "",
+      "tool": "",
+      "statusStrip": "",
+      "primary": "",
+      "secondary": "",
+      "input": "",
+      "upload": "",
+      "cards": "",
+      "steps": "",
+      "faq": "",
+      "media": ""
     },
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 0.5,
-      "ease": "cubic-bezier(0.2, 0, 0, 1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your pages, played to the second.",
-    "lede": "Turn each PDF page into a real H.264 MP4 on your own timing, with optional narration, free and without uploading a thing."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav",
-        "variant": "常规左中右单行页眉（窄屏允许整行换行、绝不横向滚动）：左端 32px 钴蓝页框印记与 'PDF to Video' 字标"
+    "aestheticDirection": "cobalt contact-sheet bench",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.05,
+        "section": 1.1
       },
-      {
-        "type": "group",
-        "variant": "HeroTool 象牙首屏舞台：暖象牙 #F4EFE3 自页眉下连续铺到工具正下方的短答段；组内只有紧凑单行 H1、横贯",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "只渲染冻结 H1 'PDF to Video — turn pages into an MP4 in your brow",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "整块纸白 #FDFBF6 工作台（2px 钴蓝 #1B3FC4 外缘、14px 圆角、内边距 24px）横贯内容宽。空态",
-            "capability": "pdf-to-video",
-            "motion": "页片载入后按顺序从 6px 位移淡入（200ms），单页秒数改动时钴蓝时长条在 200ms 内伸缩到精确长度；prefe"
-          },
-          {
-            "type": "statusStrip",
-            "variant": "紧贴工作台底边内侧的一行 role=status 活文本（浅钴阶 #E2E8F8 平涂底或纸白底、圆角仅随工作台底边，1"
-          },
-          {
-            "type": "prose",
-            "variant": "HeroTool 的 intro：完整原样渲染冻结 heroText 短答段（不拆成多卡、不改字），行宽控制在 72ch"
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "variant": "五条有序步骤纵向或两列排布：与正文同字号的普通阿拉伯数字（1–5，不补零）用钴蓝 #1B3FC4，h3 在上、正文在下，",
-        "source": "how-it-works"
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "五条题文行（保留每条 h3 与正文原样），默认无框无底色、标题 20px Schibsted Grotesk 600 在",
-                "source": "controls"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "整组落在浅钴阶 #E2E8F8 平涂色块上（14px 圆角、24px 内边距），标题与条目按原顺序完整排布，讲清 fit",
-                "source": "narration"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "保真四条题文行，h3 用钴蓝小方页标或纯标题，正文保留原文链接；下方另配一个代码绘制的 16:9 对比小图（同一页 cr",
-                "source": "fidelity"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "栏宽编辑图版 /images/fit-letterbox-study.png：纯几何原创图版（竖页、横页、方页完整落入三",
-                "source": "fidelity"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "诚实边界整组放在下压浅钴阶色带上，条目按原文逐条呈现（密码 PDF、100 MB 上限、浏览器编码依赖、非常规结构），每",
-                "source": "limits"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "安静阅读块：标题加完整正文原样渲染（含指向 /privacy/ 与 /cookies/ 的原文链接），行宽 ≤68ch，",
-                "source": "privacy"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "按冻结结构完整渲染标题、正文与条目：无框题文行，正文 17px/1.65、行宽 ≤68ch，段间距清晰。",
-                "source": "who-for"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "兼容条目排成无框题文行（条目数少、正文短），保留「本机是否有 H.264 编码器以工具自检为准」的原话，不自造浏览器版本",
-                "source": "compatibility"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "collapse": "stack",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "三条节奏经验题文行，右侧或条目旁配代码绘制的 2s/3s/4s 与 1s 对比刻度条（纯几何、无文字小标字号不低于 14",
-                "source": "pacing"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "旁白准备四条无框题文行，与左侧 pacing 共享上缘与标题尺度，条目间距一致。",
-                "source": "narration-prep"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "cards",
-        "variant": "三条场景题文行三列并排（手机单列），标题在上、说明在下，左缘统一；这是纯说明区，不插「立即使用」重复按钮。",
-        "source": "use-cases"
-      },
-      {
-        "type": "faq",
-        "variant": "把页面冻结 faq 数组逐条渲染为原生 details/summary 单列折叠：无卡片框、无分割细线，summary"
-      },
-      {
-        "type": "actions",
-        "variant": "全页唯一收尾带：深钴蓝/墨蓝 #18233A 平涂大圆角块（14px 圆角、28px 内边距）横贯内容宽，完整渲染冻结标",
-        "source": "closing"
-      },
-      {
-        "type": "footer",
-        "variant": "暖象牙底页脚（靠色阶或留白与收尾带分隔），左列小印记、字标与 footer_note，右列按 footer_groups"
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.5,
+        "ease": "cubic-bezier(0.2, 0, 0, 1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/support/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "与首页完全同一页眉壳：当前 'Support' 标 aria-current='page'。"
-        },
-        {
-          "type": "hero",
-          "variant": "只渲染一行页题 H1 'Support'（与 nav 标签同名）和一行克制的本地处理背景色带留白；H1 下不放与下文重复",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "collapse": "stack",
-          "children": [
-            {
-              "type": "group",
-              "variant": "主求助列：先放能直接写信的表单，再放冻结条目。",
-              "span": 7,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "在 'What to write about' 标题与首段原文（保留其指向 /contact/ 的链接）正下方，由工程师",
-                  "source": "write-to-us"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "variant": "首屏旁的自救栏：让访客在写信前能先自助排错。",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "放在浅钴阶 #E2E8F8 平涂色块内（12px 圆角），完整渲染标题、正文与内置示例建议，并保留指向工具的内联链接；不",
-                  "source": "before-you-write"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "诚实边界段：完整渲染标题与正文原样，说明密码锁与离页不保留文件两件事；在段落后放一条安静的下划线文字链接 'Open t",
-          "source": "cannot-help"
-        },
-        {
-          "type": "footer",
-          "variant": "与首页同一页脚组件、同两组链接与 footer_note。"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your pages, played to the second.",
+      "lede": "Turn each PDF page into a real H.264 MP4 on your own timing, with optional narration, free and without uploading a thing."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "与首页完全同一页眉壳：右端 'Contact' 标 aria-current='page'。"
-        },
-        {
-          "type": "hero",
-          "variant": "只放一行 H1 'Contact'（与导航标签同名）。",
-          "emphasis": "lead"
-        },
-        {
-          "type": "row",
-          "collapse": "stack",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "actions",
-                  "variant": "完整渲染冻结 'Write to us' 标题与正文（保留原话与链接），紧接该节点渲染真实可用的 form data-s",
-                  "source": "form"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "放在浅钴阶 #E2E8F8 色块上的写作清单提示：标题与完整正文原样渲染（含隐私页链接），帮访客一次写清浏览器版本、页数",
-                  "source": "what-to-include"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "variant": "表格外的两条边界短文：原样标题与正文（含 /support/ 链接），下方接一条安静下划线链接回首页工具 '/#tool",
-          "source": "what-we-cannot-do"
-        },
-        {
-          "type": "footer",
-          "variant": "与首页同一页脚。"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "同一页眉壳：'Privacy' 标 aria-current='page'。"
-        },
-        {
-          "type": "hero",
-          "variant": "单行 H1 'Privacy'，无营销副标题。"
-        },
-        {
-          "type": "group",
-          "variant": "克制法律文档列：居中或共享左缘的窄阅读行（正文 ≤72ch），三节靠段距与标题层级自然分开，无卡片框无分割线。",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "完整标题与正文原样，行高 1.65、段距至少半行。",
-              "source": "no-upload"
-            },
-            {
-              "type": "prose",
-              "variant": "完整标题与正文原样，本地偏好说明清晰可扫读。",
-              "source": "what-we-store"
-            },
-            {
-              "type": "prose",
-              "variant": "完整标题与正文原样，保留 /cookies/ 与 /contact/ 原文内链。",
-              "source": "cookies"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "正文末尾一条安静下划线文字链接 'Back to the PDF to video converter' 指向 '/#t"
-        },
-        {
-          "type": "footer",
-          "variant": "同一页脚。"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "同一页眉壳（Terms of Use 从页脚与正文内链进入，保持页脚链接标签 'Terms of Use' 与 H1 一"
-        },
-        {
-          "type": "hero",
-          "variant": "单行 H1 'Terms of Use'。"
-        },
-        {
-          "type": "group",
-          "variant": "与 Privacy 完全相同的法律阅读列版式与标题尺度，证明全站同一系统。",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "完整标题与正文原样。",
-              "source": "the-service"
-            },
-            {
-              "type": "prose",
-              "variant": "完整标题与正文原样。",
-              "source": "no-warranty"
-            },
-            {
-              "type": "prose",
-              "variant": "完整标题与正文原样，保留 /contact/ 与 /privacy/ 内链。",
-              "source": "limits"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "正文末尾一条安静下划线文字链接 'Back to the PDF to video converter' 指向 '/#t"
-        },
-        {
-          "type": "footer",
-          "variant": "同一页脚。"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav",
-          "variant": "同一页眉壳（Cookies 从页脚进入，页脚标签 'Cookies' 与 H1 一致）。"
-        },
-        {
-          "type": "hero",
-          "variant": "单行 H1 'Cookies'。"
-        },
-        {
-          "type": "group",
-          "variant": "与 Privacy、Terms 同款的单栏法律阅读列。",
-          "children": [
-            {
-              "type": "prose",
-              "variant": "完整标题与正文原样。",
-              "source": "no-tracking"
-            },
-            {
-              "type": "prose",
-              "variant": "完整标题与正文原样，保留 /privacy/ 与 /contact/ 内链。",
-              "source": "control"
-            }
-          ]
-        },
-        {
-          "type": "actions",
-          "variant": "正文末尾一条安静下划线文字链接 'Back to the PDF to video converter' 指向 '/#t"
-        },
-        {
-          "type": "footer",
-          "variant": "同一页脚。"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -922,438 +487,897 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/support/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "与首页完全同一页眉壳：当前 'Support' 标 aria-current='page'。"
+          },
+          {
+            "type": "hero",
+            "variant": "只渲染一行页题 H1 'Support'（与 nav 标签同名）和一行克制的本地处理背景色带留白；H1 下不放与下文重复",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "variant": "主求助列：先放能直接写信的表单，再放冻结条目。",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "在 'What to write about' 标题与首段原文（保留其指向 /contact/ 的链接）正下方，由工程师",
+                    "source": "write-to-us"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "variant": "首屏旁的自救栏：让访客在写信前能先自助排错。",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "放在浅钴阶 #E2E8F8 平涂色块内（12px 圆角），完整渲染标题、正文与内置示例建议，并保留指向工具的内联链接；不",
+                    "source": "before-you-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "诚实边界段：完整渲染标题与正文原样，说明密码锁与离页不保留文件两件事；在段落后放一条安静的下划线文字链接 'Open t",
+            "source": "cannot-help"
+          },
+          {
+            "type": "footer",
+            "variant": "与首页同一页脚组件、同两组链接与 footer_note。"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "与首页完全同一页眉壳：右端 'Contact' 标 aria-current='page'。"
+          },
+          {
+            "type": "hero",
+            "variant": "只放一行 H1 'Contact'（与导航标签同名）。",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "完整渲染冻结 'Write to us' 标题与正文（保留原话与链接），紧接该节点渲染真实可用的 form data-s",
+                    "source": "form"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "放在浅钴阶 #E2E8F8 色块上的写作清单提示：标题与完整正文原样渲染（含隐私页链接），帮访客一次写清浏览器版本、页数",
+                    "source": "what-to-include"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "variant": "表格外的两条边界短文：原样标题与正文（含 /support/ 链接），下方接一条安静下划线链接回首页工具 '/#tool",
+            "source": "what-we-cannot-do"
+          },
+          {
+            "type": "footer",
+            "variant": "与首页同一页脚。"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同一页眉壳：'Privacy' 标 aria-current='page'。"
+          },
+          {
+            "type": "hero",
+            "variant": "单行 H1 'Privacy'，无营销副标题。"
+          },
+          {
+            "type": "group",
+            "variant": "克制法律文档列：居中或共享左缘的窄阅读行（正文 ≤72ch），三节靠段距与标题层级自然分开，无卡片框无分割线。",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "完整标题与正文原样，行高 1.65、段距至少半行。",
+                "source": "no-upload"
+              },
+              {
+                "type": "prose",
+                "variant": "完整标题与正文原样，本地偏好说明清晰可扫读。",
+                "source": "what-we-store"
+              },
+              {
+                "type": "prose",
+                "variant": "完整标题与正文原样，保留 /cookies/ 与 /contact/ 原文内链。",
+                "source": "cookies"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "正文末尾一条安静下划线文字链接 'Back to the PDF to video converter' 指向 '/#t"
+          },
+          {
+            "type": "footer",
+            "variant": "同一页脚。"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同一页眉壳（Terms of Use 从页脚与正文内链进入，保持页脚链接标签 'Terms of Use' 与 H1 一"
+          },
+          {
+            "type": "hero",
+            "variant": "单行 H1 'Terms of Use'。"
+          },
+          {
+            "type": "group",
+            "variant": "与 Privacy 完全相同的法律阅读列版式与标题尺度，证明全站同一系统。",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "完整标题与正文原样。",
+                "source": "the-service"
+              },
+              {
+                "type": "prose",
+                "variant": "完整标题与正文原样。",
+                "source": "no-warranty"
+              },
+              {
+                "type": "prose",
+                "variant": "完整标题与正文原样，保留 /contact/ 与 /privacy/ 内链。",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "正文末尾一条安静下划线文字链接 'Back to the PDF to video converter' 指向 '/#t"
+          },
+          {
+            "type": "footer",
+            "variant": "同一页脚。"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "同一页眉壳（Cookies 从页脚进入，页脚标签 'Cookies' 与 H1 一致）。"
+          },
+          {
+            "type": "hero",
+            "variant": "单行 H1 'Cookies'。"
+          },
+          {
+            "type": "group",
+            "variant": "与 Privacy、Terms 同款的单栏法律阅读列。",
+            "children": [
+              {
+                "type": "prose",
+                "variant": "完整标题与正文原样。",
+                "source": "no-tracking"
+              },
+              {
+                "type": "prose",
+                "variant": "完整标题与正文原样，保留 /privacy/ 与 /contact/ 内链。",
+                "source": "control"
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "正文末尾一条安静下划线文字链接 'Back to the PDF to video converter' 指向 '/#t"
+          },
+          {
+            "type": "footer",
+            "variant": "同一页脚。"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav",
+            "variant": "常规左中右单行页眉（窄屏允许整行换行、绝不横向滚动）：左端 32px 钴蓝页框印记与 'PDF to Video' 字标"
+          },
+          {
+            "type": "group",
+            "variant": "HeroTool 象牙首屏舞台：暖象牙 #F4EFE3 自页眉下连续铺到工具正下方的短答段；组内只有紧凑单行 H1、横贯",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "只渲染冻结 H1 'PDF to Video — turn pages into an MP4 in your brow",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "整块纸白 #FDFBF6 工作台（2px 钴蓝 #1B3FC4 外缘、14px 圆角、内边距 24px）横贯内容宽。空态",
+                "capability": "pdf-to-video",
+                "motion": "页片载入后按顺序从 6px 位移淡入（200ms），单页秒数改动时钴蓝时长条在 200ms 内伸缩到精确长度；prefe"
+              },
+              {
+                "type": "statusStrip",
+                "variant": "紧贴工作台底边内侧的一行 role=status 活文本（浅钴阶 #E2E8F8 平涂底或纸白底、圆角仅随工作台底边，1"
+              },
+              {
+                "type": "prose",
+                "variant": "HeroTool 的 intro：完整原样渲染冻结 heroText 短答段（不拆成多卡、不改字），行宽控制在 72ch"
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "五条有序步骤纵向或两列排布：与正文同字号的普通阿拉伯数字（1–5，不补零）用钴蓝 #1B3FC4，h3 在上、正文在下，",
+            "source": "how-it-works"
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "五条题文行（保留每条 h3 与正文原样），默认无框无底色、标题 20px Schibsted Grotesk 600 在",
+                    "source": "controls"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "整组落在浅钴阶 #E2E8F8 平涂色块上（14px 圆角、24px 内边距），标题与条目按原顺序完整排布，讲清 fit",
+                    "source": "narration"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "保真四条题文行，h3 用钴蓝小方页标或纯标题，正文保留原文链接；下方另配一个代码绘制的 16:9 对比小图（同一页 cr",
+                    "source": "fidelity"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "栏宽编辑图版 /images/fit-letterbox-study.png：纯几何原创图版（竖页、横页、方页完整落入三",
+                    "source": "fidelity"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "诚实边界整组放在下压浅钴阶色带上，条目按原文逐条呈现（密码 PDF、100 MB 上限、浏览器编码依赖、非常规结构），每",
+                    "source": "limits"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "安静阅读块：标题加完整正文原样渲染（含指向 /privacy/ 与 /cookies/ 的原文链接），行宽 ≤68ch，",
+                    "source": "privacy"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "按冻结结构完整渲染标题、正文与条目：无框题文行，正文 17px/1.65、行宽 ≤68ch，段间距清晰。",
+                    "source": "who-for"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "兼容条目排成无框题文行（条目数少、正文短），保留「本机是否有 H.264 编码器以工具自检为准」的原话，不自造浏览器版本",
+                    "source": "compatibility"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "三条节奏经验题文行，右侧或条目旁配代码绘制的 2s/3s/4s 与 1s 对比刻度条（纯几何、无文字小标字号不低于 14",
+                    "source": "pacing"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "旁白准备四条无框题文行，与左侧 pacing 共享上缘与标题尺度，条目间距一致。",
+                    "source": "narration-prep"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "三条场景题文行三列并排（手机单列），标题在上、说明在下，左缘统一；这是纯说明区，不插「立即使用」重复按钮。",
+            "source": "use-cases"
+          },
+          {
+            "type": "faq",
+            "variant": "把页面冻结 faq 数组逐条渲染为原生 details/summary 单列折叠：无卡片框、无分割细线，summary"
+          },
+          {
+            "type": "actions",
+            "variant": "全页唯一收尾带：深钴蓝/墨蓝 #18233A 平涂大圆角块（14px 圆角、28px 内边距）横贯内容宽，完整渲染冻结标",
+            "source": "closing"
+          },
+          {
+            "type": "footer",
+            "variant": "暖象牙底页脚（靠色阶或留白与收尾带分隔），左列小印记、字标与 footer_note，右列按 footer_groups"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "pdf-to-video",
-    "title": "PDF to Video converter",
-    "jtbd": "Render every page of a PDF file, in the visitor's chosen order, range and per-page durations, into a real downloadable H.264 MP4 with optional narration audio, entirely in the visitor's browser with no upload.",
-    "inputs": [
-      {
-        "id": "source",
-        "kind": "file",
-        "label": "Choose a PDF",
-        "help": "PDF stays in this tab. Drop it here or choose a file.",
-        "required": true,
-        "typical": {
-          "kind": "document",
-          "profile": "a 5–60 page PDF mixing selectable text, scanned pages, rotated pages and Letter/A4 sizes, 1–40 MB"
+    {
+      "id": "pdf-to-video",
+      "title": "PDF to Video converter",
+      "jtbd": "Render every page of a PDF file, in the visitor's chosen order, range and per-page durations, into a real downloadable H.264 MP4 with optional narration audio, entirely in the visitor's browser with no upload.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Choose a PDF",
+          "help": "PDF stays in this tab. Drop it here or choose a file.",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "a 5–60 page PDF mixing selectable text, scanned pages, rotated pages and Letter/A4 sizes, 1–40 MB"
+          }
+        },
+        {
+          "id": "default-seconds",
+          "kind": "number",
+          "label": "Seconds per page",
+          "help": "Applies to every page unless you give a page its own seconds. Leave empty when using per-page timings."
+        },
+        {
+          "id": "page-range",
+          "kind": "text",
+          "label": "Page range",
+          "help": "Enter pages like 1-3 or 2,4 to keep only those pages.",
+          "placeholder": "All pages, or a range like 1-3"
+        },
+        {
+          "id": "order-mode",
+          "kind": "select",
+          "label": "Page order",
+          "help": "Original order or Reversed order. Individual pages can also be moved, deleted or reversed in the thumbnail rail.",
+          "options": [
+            {
+              "value": "original",
+              "label": "Original order"
+            },
+            {
+              "value": "reverse",
+              "label": "Reversed order"
+            }
+          ]
+        },
+        {
+          "id": "narration",
+          "kind": "file",
+          "label": "Narration audio (optional)",
+          "help": "Optional local audio file. Without it the video is silent unless your own audio track is added.",
+          "required": true,
+          "typical": {
+            "kind": "speech",
+            "profile": "a local MP3, M4A or WAV voice recording of 10–60 seconds, 0.2–10 MB"
+          }
+        },
+        {
+          "id": "narration-mode",
+          "kind": "select",
+          "label": "Narration fit",
+          "help": "Only applies when a narration file is chosen: stretch page timings to match audio, or cut audio at the end of the video.",
+          "options": [
+            {
+              "value": "fit-video-to-audio",
+              "label": "Fit video to audio"
+            },
+            {
+              "value": "trim-audio-to-video",
+              "label": "Trim audio to video"
+            }
+          ]
         }
+      ],
+      "output": {
+        "label": "Verified H.264 MP4 download and read-back summary",
+        "description": "内部工程契约（勿原样印到页面）：1) 外层工具挂 [data-workbench]，其 data-state 严格取 empty|loading|ready|working|success|error；空态 → 解析 loading → 解析完 ready → 导出编码 working → 封装并回读验证通过后 success 并出现 Download MP4，失败一律 error。[data-t"
       },
-      {
-        "id": "default-seconds",
-        "kind": "number",
-        "label": "Seconds per page",
-        "help": "Applies to every page unless you give a page its own seconds. Leave empty when using per-page timings."
-      },
-      {
-        "id": "page-range",
-        "kind": "text",
-        "label": "Page range",
-        "help": "Enter pages like 1-3 or 2,4 to keep only those pages.",
-        "placeholder": "All pages, or a range like 1-3"
-      },
-      {
-        "id": "order-mode",
-        "kind": "select",
-        "label": "Page order",
-        "help": "Original order or Reversed order. Individual pages can also be moved, deleted or reversed in the thumbnail rail.",
-        "options": [
-          {
-            "value": "original",
-            "label": "Original order"
+      "acceptance": [
+        {
+          "id": "one-page-four-seconds-file-uploa",
+          "given": {
+            "default-seconds": "4",
+            "page-range": "1",
+            "order-mode": "original"
           },
-          {
-            "value": "reverse",
-            "label": "Reversed order"
-          }
-        ]
-      },
-      {
-        "id": "narration",
-        "kind": "file",
-        "label": "Narration audio (optional)",
-        "help": "Optional local audio file. Without it the video is silent unless your own audio track is added.",
-        "required": true,
-        "typical": {
-          "kind": "speech",
-          "profile": "a local MP3, M4A or WAV voice recording of 10–60 seconds, 0.2–10 MB"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "4 seconds"
+            },
+            {
+              "kind": "contains",
+              "value": "MP4"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-workbench]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-total-duration]",
+              "contains": "4"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-workbench]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "4 seconds"
+            },
+            {
+              "do": "download",
+              "target": "Download MP4",
+              "type": "mp4"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "invoice-sample.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQK"
+            }
+          },
+          "expectedState": "success",
+          "steps": [
+            "s1",
+            "s2",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "id": "sample-three-pages-nine-seconds",
+          "given": {
+            "page-range": "1-3",
+            "order-mode": "original"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "9 seconds"
+            },
+            {
+              "kind": "contains",
+              "value": "MP4"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Try a sample"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-total-duration]",
+              "contains": "9"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-workbench]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "9 seconds"
+            },
+            {
+              "do": "download",
+              "target": "Download MP4",
+              "type": "mp4"
+            }
+          ],
+          "expectedState": "success",
+          "steps": [
+            "s1",
+            "s2",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "id": "range-and-reversed-order-seven-s",
+          "given": {
+            "page-range": "2-3",
+            "order-mode": "reverse"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "7 seconds"
+            },
+            {
+              "kind": "contains",
+              "value": "Reversed"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Try a sample"
+            },
+            {
+              "do": "type",
+              "target": "#page-range",
+              "text": "2-3"
+            },
+            {
+              "do": "select",
+              "target": "#order-mode",
+              "value": "reverse"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-total-duration]",
+              "contains": "7"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-order-summary]",
+              "contains": "Reversed"
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-workbench]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "download",
+              "target": "Download MP4",
+              "type": "mp4"
+            }
+          ],
+          "expectedState": "success",
+          "steps": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "id": "narration-fit-audio-track",
+          "given": {
+            "default-seconds": "3",
+            "page-range": "1",
+            "order-mode": "original",
+            "narration-mode": "fit-video-to-audio"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "4 seconds"
+            },
+            {
+              "kind": "contains",
+              "value": "AAC"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait-for",
+              "target": "[data-workbench]",
+              "attr": "data-state",
+              "value": "ready",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-workbench]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "4 seconds"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "AAC"
+            },
+            {
+              "do": "download",
+              "target": "Download MP4",
+              "type": "mp4"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "invoice-sample.pdf",
+              "mimeType": "application/pdf",
+              "base64": "JVBERi0xLjQK"
+            },
+            "narration": {
+              "name": "narration.wav",
+              "mimeType": "audio/wav",
+              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+            }
+          },
+          "expectedState": "success",
+          "steps": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "id": "corrupt-pdf-clear-error",
+          "given": {
+            "default-seconds": "3",
+            "page-range": "1",
+            "order-mode": "original"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "We couldn't read this PDF"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "broken.pdf",
+              "mimeType": "application/pdf",
+              "base64": "aGVsbG8="
+            }
+          },
+          "expectedState": "error",
+          "steps": [
+            "s1"
+          ]
         }
-      },
-      {
-        "id": "narration-mode",
-        "kind": "select",
-        "label": "Narration fit",
-        "help": "Only applies when a narration file is chosen: stretch page timings to match audio, or cut audio at the end of the video.",
-        "options": [
-          {
-            "value": "fit-video-to-audio",
-            "label": "Fit video to audio"
-          },
-          {
-            "value": "trim-audio-to-video",
-            "label": "Trim audio to video"
-          }
-        ]
-      }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "PDF 与旁白音频只通过浏览器本地 API 读取与编码，不上传、不留存，也不把内容发给任何分析服务；离开或刷新页面后文件不保留。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Render every page of a PDF file, in the visitor's chosen order, range and per-page durations, into a real downloadable H.264 MP4 with optional narration audio, entirely in the visitor's browser with no upload."
     ],
-    "output": {
-      "label": "Verified H.264 MP4 download and read-back summary",
-      "description": "内部工程契约（勿原样印到页面）：1) 外层工具挂 [data-workbench]，其 data-state 严格取 empty|loading|ready|working|success|error；空态 → 解析 loading → 解析完 ready → 导出编码 working → 封装并回读验证通过后 success 并出现 Download MP4，失败一律 error。[data-t"
-    },
-    "acceptance": [
-      {
-        "id": "one-page-four-seconds-file-uploa",
-        "given": {
-          "default-seconds": "4",
-          "page-range": "1",
-          "order-mode": "original"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "4 seconds"
-          },
-          {
-            "kind": "contains",
-            "value": "MP4"
-          }
-        ],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "[data-workbench]",
-            "attr": "data-state",
-            "value": "ready",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-total-duration]",
-            "contains": "4"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-workbench]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "4 seconds"
-          },
-          {
-            "do": "download",
-            "target": "Download MP4",
-            "type": "mp4"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "invoice-sample.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQK"
-          }
-        },
-        "expectedState": "success",
-        "steps": [
-          "s1",
-          "s2",
-          "s4",
-          "s5"
-        ]
-      },
-      {
-        "id": "sample-three-pages-nine-seconds",
-        "given": {
-          "page-range": "1-3",
-          "order-mode": "original"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "9 seconds"
-          },
-          {
-            "kind": "contains",
-            "value": "MP4"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Try a sample"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-total-duration]",
-            "contains": "9"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-workbench]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "9 seconds"
-          },
-          {
-            "do": "download",
-            "target": "Download MP4",
-            "type": "mp4"
-          }
-        ],
-        "expectedState": "success",
-        "steps": [
-          "s1",
-          "s2",
-          "s4",
-          "s5"
-        ]
-      },
-      {
-        "id": "range-and-reversed-order-seven-s",
-        "given": {
-          "page-range": "2-3",
-          "order-mode": "reverse"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "7 seconds"
-          },
-          {
-            "kind": "contains",
-            "value": "Reversed"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Try a sample"
-          },
-          {
-            "do": "type",
-            "target": "#page-range",
-            "text": "2-3"
-          },
-          {
-            "do": "select",
-            "target": "#order-mode",
-            "value": "reverse"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-total-duration]",
-            "contains": "7"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-order-summary]",
-            "contains": "Reversed"
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-workbench]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "download",
-            "target": "Download MP4",
-            "type": "mp4"
-          }
-        ],
-        "expectedState": "success",
-        "steps": [
-          "s1",
-          "s2",
-          "s3",
-          "s4",
-          "s5"
-        ]
-      },
-      {
-        "id": "narration-fit-audio-track",
-        "given": {
-          "default-seconds": "3",
-          "page-range": "1",
-          "order-mode": "original",
-          "narration-mode": "fit-video-to-audio"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "4 seconds"
-          },
-          {
-            "kind": "contains",
-            "value": "AAC"
-          }
-        ],
-        "actions": [
-          {
-            "do": "wait-for",
-            "target": "[data-workbench]",
-            "attr": "data-state",
-            "value": "ready",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait-for",
-            "target": "[data-workbench]",
-            "attr": "data-state",
-            "value": "success",
-            "timeoutMs": 8000
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "4 seconds"
-          },
-          {
-            "do": "assert-text",
-            "target": "[data-tool-output]",
-            "contains": "AAC"
-          },
-          {
-            "do": "download",
-            "target": "Download MP4",
-            "type": "mp4"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "invoice-sample.pdf",
-            "mimeType": "application/pdf",
-            "base64": "JVBERi0xLjQK"
-          },
-          "narration": {
-            "name": "narration.wav",
-            "mimeType": "audio/wav",
-            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-          }
-        },
-        "expectedState": "success",
-        "steps": [
-          "s1",
-          "s2",
-          "s3",
-          "s4",
-          "s5"
-        ]
-      },
-      {
-        "id": "corrupt-pdf-clear-error",
-        "given": {
-          "default-seconds": "3",
-          "page-range": "1",
-          "order-mode": "original"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "We couldn't read this PDF"
-          }
-        ],
-        "files": {
-          "source": {
-            "name": "broken.pdf",
-            "mimeType": "application/pdf",
-            "base64": "aGVsbG8="
-          }
-        },
-        "expectedState": "error",
-        "steps": [
-          "s1"
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "PDF 与旁白音频只通过浏览器本地 API 读取与编码，不上传、不留存，也不把内容发给任何分析服务；离开或刷新页面后文件不保留。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Render every page of a PDF file, in the visitor's chosen order, range and per-page durations, into a real downloadable H.264 MP4 with optional narration audio, entirely in the visitor's browser with no upload."],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "8a75efc05430efc5aa5989d580fcc68823f896f261074193f64b1b249d1af73e",
   "assetPlan": [],
   "recipeCss": ":root { --background: #F4EFE3; --surface: #FDFBF6; --surface-alt: #E2E8F8; --text: #18233A; --muted: #3E4B66; --accent: #1B3FC4; --on-accent: #FFFFFF; --line: #5E6E96; --danger: #9E1B32; --pv-ink: #18233A; --pv-cobalt: #1B3FC4; --pv-cobalt-hover: #15329B; --pv-cobalt-active: #0F2578; --pv-cobalt-tint: #E2E8F8; --pv-cobalt-soft: #F0F3FC; --pv-well: #EFE8D9; --pv-danger: #9E1B32; --pv-danger-bg: #FBE9EC; --radius: 14px; --pv-radius: 14px; --pv-control-radius: 10px; }\nhtml { background-color: var(--background); color: var(--text); font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif; }\nbody { background-color: var(--background); color: var(--text); font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif; font-size: 17px; line-height: 1.65; }\nh1, h2, h3 { font-family: 'Schibsted Grotesk', 'Source Sans 3', system-ui, sans-serif; font-weight: 600; letter-spacing: -0.015em; color: var(--text); text-wrap: balance; }\np, li { text-wrap: pretty; }\na { color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }\na:hover { color: #0F2578; }\na:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }\n.ss-lines, .ss-section.ss-lines, .ss-hero.ss-lines, .ss-header.ss-lines { border-top-color: transparent; border-bottom-color: transparent; }\n.ss-header { background-color: var(--background); color: var(--text); }\n.ss-header-row { flex-wrap: wrap; align-items: center; }\n.ss-hero { background-color: var(--background); }\n.ss-hero-head h1 { font-size: 32px; line-height: 1.2; font-weight: 600; color: var(--text); }\n.ss-tool { background-color: var(--surface); border: 2px solid var(--accent); border-radius: var(--pv-radius); box-shadow: none; color: var(--text); }\n.ss-tool-more { background: transparent; }\n.ss-tool-more summary { min-height: 48px; background-color: var(--pv-cobalt-soft); color: var(--text); border-radius: 10px; font-weight: 600; font-size: 16px; cursor: pointer; list-style: none; position: relative; padding-right: 40px; }\n.ss-tool-more summary::-webkit-details-marker { display: none; }\n.ss-tool-more summary::after { content: ''; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-65%) rotate(45deg); }\n.ss-tool-more summary:hover { background-color: var(--pv-cobalt-tint); }\n.ss-drop { background-color: var(--pv-cobalt-soft); border: 2px dashed var(--accent); border-radius: 12px; color: var(--text); cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease; }\n.ss-drop:hover, .ss-drop.drag-over, .ss-drop[data-dragover='true'] { background-color: var(--pv-cobalt-tint); border-color: var(--pv-cobalt-hover); border-style: solid; }\n.ss-drop:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }\n.ss-primary, button.ss-primary { min-height: 52px; background-color: var(--accent); color: #FFFFFF; border: 2px solid var(--accent); border-radius: var(--pv-control-radius); font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 17px; font-weight: 600; padding: 0 24px; cursor: pointer; box-shadow: none; transition: background-color 200ms ease, border-color 200ms ease, transform 120ms ease; }\n.ss-primary:hover:not(:disabled):not([aria-disabled='true']) { background-color: var(--pv-cobalt-hover); border-color: var(--pv-cobalt-hover); color: #FFFFFF; }\n.ss-primary:active:not(:disabled):not([aria-disabled='true']) { background-color: var(--pv-cobalt-active); border-color: var(--pv-cobalt-active); transform: translateY(1px); }\n.ss-primary[aria-disabled='true'], .ss-primary:disabled { background-color: var(--pv-cobalt-tint); color: var(--accent); border-color: #A9B9EC; cursor: not-allowed; }\n.ss-primary:focus-visible { outline: 3px solid var(--pv-ink); outline-offset: 3px; }\n.ss-secondary, button.ss-secondary { min-height: 46px; background-color: var(--surface); color: var(--pv-ink); border: 2px solid var(--pv-ink); border-radius: var(--pv-control-radius); font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 16px; font-weight: 600; padding: 0 18px; cursor: pointer; box-shadow: none; transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease; }\n.ss-secondary:hover:not(:disabled) { background-color: var(--pv-cobalt-tint); border-color: var(--accent); color: var(--accent); }\n.ss-secondary:active:not(:disabled) { background-color: #CBD7F8; border-color: var(--accent); }\n.ss-secondary:disabled, .ss-secondary[aria-disabled='true'] { background-color: #F2EFE8; color: #5A657D; border-color: #9AA6C0; cursor: not-allowed; }\ninput:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea, .ss-field-control input, .ss-field-control select, .ss-field-control textarea { background-color: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: 9px; min-height: 48px; font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 16px; padding: 8px 12px; }\nselect { appearance: none; -webkit-appearance: none; padding-right: 36px; }\ninput:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: var(--accent); }\ninput:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #B8C8F5; border-color: var(--accent); }\ninput:disabled, select:disabled, textarea:disabled { background-color: #EFECE5; color: #5A657D; border-color: #9AA6C0; }\ninput[type='checkbox'], input[type='radio'], input[type='range'] { accent-color: var(--accent); }\ninput[type='range'] { min-height: 44px; background: transparent; border: 0; }\n.pv-link-btn { min-height: 44px; background: transparent; border: 0; color: var(--accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0 4px; }\n.pv-link-btn:hover { color: var(--pv-cobalt-hover); background-color: var(--pv-cobalt-soft); }\n.pv-status { font-size: 15px; line-height: 1.45; color: var(--text); background-color: var(--pv-cobalt-soft); font-variant-numeric: tabular-nums; }\n.pv-play[aria-pressed='true'], .pv-play.is-playing { background-color: var(--accent); border-color: var(--accent); color: #FFFFFF; }\n.pv-progress { background-color: #D6DFF8; border-radius: 999px; overflow: hidden; height: 12px; }\n.pv-progress > span { display: block; height: 100%; background-color: var(--accent); }\n.pv-error { background-color: var(--pv-danger-bg); color: var(--pv-danger); border-radius: 12px; }\n.pv-duration-fill { background-color: var(--accent); }\ndetails.faq-item, .pv-faq-item { background: transparent; border: 0; }\ndetails.faq-item summary, .pv-faq-item summary { min-height: 48px; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; font-size: 20px; color: var(--text); cursor: pointer; }\n.pv-closing { background-color: var(--pv-ink); color: var(--surface); border-radius: 14px; }\n.pv-closing h2, .pv-closing p { color: var(--surface); }\n.pv-closing a { color: var(--surface); font-weight: 600; text-decoration: underline; }\n@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "pdf-to-video"
+    "executableCapabilityIds": [
+      "pdf-to-video"
+    ],
+    "authE2E": true,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
   ],
-  "authE2E": true,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Home",
-        "href": "/"
-      },
-      {
-        "label": "Support",
-        "href": "/support/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Use",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      }
-    ]
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Support",
+          "href": "/support/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "PDF to Video is an independent browser tool: free, with no accounts and no file uploads. Video export uses the H.264 encoder your own browser supports.",
+  "analyticsTags": {
+    "ga4": "G-7CYF0Y26BJ",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "pdftovideo.net"
+    }
   }
-],
-  "footerNote": "PDF to Video is an independent browser tool: free, with no accounts and no file uploads. Video export uses the H.264 encoder your own browser supports."
 }

@@ -719,6 +719,7 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
           <input
             id="default-seconds"
             name="default-seconds"
+            data-tool-input="default-seconds"
             type="number"
             min={1}
             step={1}
@@ -735,6 +736,7 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
           <input
             id="page-range"
             name="page-range"
+            data-tool-input="page-range"
             type="text"
             inputMode="numeric"
             placeholder={t.rangePlaceholder}
@@ -759,6 +761,7 @@ export default function PdfToVideoTool({ t }: { t: UiStrings }) {
           <select
             id="order-mode"
             name="order-mode"
+            data-tool-input="order-mode"
             value={reverse ? "reverse" : "original"}
             onChange={(e) => setReverse(e.target.value === "reverse")}
           >
