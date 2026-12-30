@@ -83,7 +83,7 @@ function safeDestination(raw, origin) {
 
 function unavailable(request, origin, reason) {
   if (isBrowserNavigation(request)) {
-    return new Response(null, { status: 302, headers: { Location: `/?sign_in=${encodeURIComponent(reason)}`, "Cache-Control": "no-store" } });
+    return new Response(null, { status: 302, headers: { Location: new URL(`/?sign_in=${encodeURIComponent(reason)}`, origin).toString(), "Cache-Control": "no-store" } });
   }
   return json({ error: reason }, 409);
 }
