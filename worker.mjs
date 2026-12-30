@@ -28,7 +28,7 @@ const cspManifestCache = new WeakMap();
 // handlers in backend/ serve the same routes as the fallback.
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
-import { handlePayPlan, handlePayWebhook, fulfillStripeEvent } from "./backend/pay.mjs";
+import { handlePayApi, fulfillStripeEvent } from "./backend/pay.mjs";
 import { handleAuthApi } from "./backend/auth.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -229,11 +229,9 @@ export default {
         const siteAuth = await handleAuthApi(request, env);
         if (siteAuth) return siteAuth;
       }
-      if (pathname === "/api/pay/webhook") {
-        return handlePayWebhook(request, env);
-      }
-      if (pathname === "/api/pay/plan") {
-        return handlePayPlan(request, env);
+      if (pathname === "/api/pay/webhook" || pathname === "/api/pay/plan" || pathname === "/api/pay/status") {
+        const payResponse = await handlePayApi(request, env);
+        if (payResponse) return payResponse;
       }
       const { handleSiteApi } = await import("./backend/contact.mjs");
       const apiResponse = await handleSiteApi(request, env);

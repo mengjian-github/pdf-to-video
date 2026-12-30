@@ -20,6 +20,7 @@ binding = "CF_VERSION_METADATA"
 
 [vars]
 SHIPSITE_PROJECT_ID = "prj_7203e2bc-09f"
+SHIPSITE_BRIDGE_PROJECT = "prj_7203e2bc-09f"
 NEXT_PUBLIC_SITE_URL = "https://prj-7203e2bc-09f-pdf-to-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
@@ -46,6 +47,7 @@ database_id = "b8d464b9-b0fe-40f5-8937-f548887a68eb"
 
 [env.preview.vars]
 SHIPSITE_PROJECT_ID = "prj_7203e2bc-09f"
+SHIPSITE_BRIDGE_PROJECT = "prj_7203e2bc-09f"
 NEXT_PUBLIC_SITE_URL = "https://prj-7203e2bc-09f-pdf-to-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
@@ -72,5 +74,6 @@ database_id = "19c99608-5017-4c6e-9f4a-005f571a8dde"
 
 [env.production.vars]
 SHIPSITE_PROJECT_ID = "prj_7203e2bc-09f"
+SHIPSITE_BRIDGE_PROJECT = "prj_7203e2bc-09f"
 NEXT_PUBLIC_SITE_URL = "https://prj-7203e2bc-09f-pdf-to-video.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"

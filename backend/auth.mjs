@@ -10,8 +10,10 @@ const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const GOOGLE_AUTH_BASE = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 
-function json(body, status = 200, headers = {}) {
-  const out = new Headers({ "Content-Type": "application/json", "Cache-Control": "no-store", ...headers });
+function json(body, status = 200, headers = undefined) {
+  const out = new Headers(headers || undefined);
+  out.set("Content-Type", "application/json");
+  out.set("Cache-Control", "no-store");
   return new Response(JSON.stringify(body), { status, headers: out });
 }
 
@@ -26,6 +28,7 @@ function cookieValues(request, name) {
 }
 
 function isBrowserNavigation(request) {
+  if ((request.headers.get("X-Requested-With") ?? "").toLowerCase() === "fetch") return false;
   const mode = (request.headers.get("Sec-Fetch-Mode") ?? "").toLowerCase();
   if (mode) return mode === "navigate";
   return (request.headers.get("Accept") ?? "").includes("text/html");
@@ -46,7 +49,7 @@ function sessionCookies(token, maxAge) {
   const attrs = `Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
   return [
     `${SESSION_COOKIE}=${token}; ${attrs}`,
-    `${SESSION_HINT_COOKIE}=${token.slice(0, 8)}; Path=/; SameSite=Lax; Max-Age=${maxAge}`,
+    `${SESSION_HINT_COOKIE}=1; Path=/; Secure; SameSite=Lax; Max-Age=${maxAge}`,
   ];
 }
 
@@ -117,7 +120,7 @@ async function planFor(db, row) {
 
 async function handleMe(request, env) {
   const token = cookieValues(request, SESSION_COOKIE)[0] ?? "";
-  if (!token || !/^[A-Za-z0-9_-]{16,128}$/.test(token) || !env.DB) return json({ signedIn: false }, 401);
+  if (!token || !/^[A-Za-z0-9_-]{8,256}$/.test(token) || !env.DB) return json({ signedIn: false }, 401);
   const tokenHash = await sha256Hex(token);
   let row;
   try {
@@ -150,7 +153,7 @@ async function handleMe(request, env) {
     user: { email: row.user_email ?? null, name: name ?? (row.user_email ? row.user_email.split("@")[0] : null), picture },
     plan,
     subscription,
-  }, 200, { "Set-Cookie": sessionCookies(token, SESSION_TTL_MS) });
+  }, 200);
 }
 
 async function handleLogout(request, env) {
@@ -166,7 +169,9 @@ async function handleLogout(request, env) {
     for (const cookie of clearedCookies()) headers.append("Set-Cookie", cookie);
     return new Response(null, { status: 303, headers });
   }
-  return json({ ok: true }, 200, Object.fromEntries(clearedCookies().map((c) => ["Set-Cookie", c])));
+  const headers = new Headers();
+  for (const cookie of clearedCookies()) headers.append("Set-Cookie", cookie);
+  return json({ ok: true }, 200, headers);
 }
 
 // GET /api/auth/config — the account area asks what sign-in offers here.
