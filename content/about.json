@@ -1,0 +1,158 @@
+{
+  "title": "About pdftovideo.net — Free PDF to Video in Your Browser",
+  "description": "About pdftovideo.net: a free browser tool that turns PDF pages into a real MP4 video with page order, seconds per page and narration. No upload, no account.",
+  "h1": "About pdftovideo.net",
+  "heroText": "pdftovideo.net is a free tool that turns PDF pages into a real MP4 video in your browser. No upload, no account: pick a PDF, choose how long each page stays on screen, and export.",
+  "ctas": [
+    {
+      "label": "Open the converter",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Get help",
+      "href": "/support/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Your PDF is rendered on your own device by a bundled open-source PDF renderer that runs inside the browser tab. That matters for three kinds of file: pages with selectable text, scanned pages that are really one big image, and pages saved rotated. All of them render as they look in a PDF reader, so nothing is cut off and nothing is sideways.",
+      "items": [
+        {
+          "title": "Nothing is sent to a server",
+          "body": "The file is read by code your browser is already running. No upload request leaves the page for your PDF, which is why there is no account to create and no file waiting in a queue for someone else to see."
+        },
+        {
+          "title": "Rotation and mixed sizes are kept",
+          "body": "A rotated page stays rotated, and pages of different sizes are fitted inside a single frame with the edges left plain rather than cropped, so no line of text is trimmed to make everything the same shape."
+        },
+        {
+          "title": "Your browser does the encoding",
+          "body": "Once the pages are rendered, the browser encodes the video itself. Before encoding starts, the tool checks whether your browser can produce the codec the export needs and tells you if it cannot."
+        }
+      ]
+    },
+    {
+      "id": "start",
+      "title": "Start in one step",
+      "body": "The tool lives on the home page and it is the first thing you see there. Open the home page, drop a PDF onto it, or choose the built-in three-page sample to see how the controls behave before you use your own file. Set the seconds per page, then export the MP4 and keep the download.",
+      "items": [
+        {
+          "title": "Try the sample first",
+          "body": "The sample is three pages set to 2, 3 and 4 seconds, which adds up to 9 seconds in total. Export it and you have a short real MP4 to check in your own player."
+        },
+        {
+          "title": "Then use your own PDF",
+          "body": "Drop your file on the page. The thumbnails appear in order and the export button becomes available. When you change the file or edit the pages, the previous download is discarded so you cannot hand on a video that no longer matches the document."
+        },
+        {
+          "title": "Set the pace",
+          "body": "Seconds per page is the one setting that changes the length of everything. If a page holds a lot of text, give it more seconds than its neighbours."
+        }
+      ]
+    },
+    {
+      "id": "controls",
+      "title": "Optional controls",
+      "body": "A plain export needs nothing beyond the pace. These sit beside it for the cases where the order or the timing of individual pages matters.",
+      "items": [
+        {
+          "title": "Page order",
+          "body": "Reorder pages by dragging, delete the ones you do not want, or reverse the whole set. Each change updates the thumbnails and the total at once, so you can see the result before you export."
+        },
+        {
+          "title": "Page range",
+          "body": "When only part of the document belongs in the video, set a range and the rest is left out of the render. The pages in the range still keep their order."
+        },
+        {
+          "title": "Per-page duration with a live total",
+          "body": "Every page can have its own seconds, and the total duration is shown as you edit, recalculated on each change. That total is what the finished file will run for, so you can match it to a screen, a slide or a spoken script."
+        },
+        {
+          "title": "Local narration",
+          "body": "Add an MP3 or WAV file from your device and it becomes the audio track of the export. The audio is read locally, like the PDF."
+        },
+        {
+          "title": "Fit or trim, stated up front",
+          "body": "Narration and page durations rarely agree. Before encoding, the tool tells you which choice it will apply to your narration and by how much: either the video is fitted to the audio, or the audio is trimmed. You are told the amount in seconds in advance, not left to discover it in the finished file."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "Teachers, teams and anyone who needs a slideshow video from a PDF will find the same job underneath: a document already exists and something on the other end needs a video file. Usually the requests come from a classroom screen, a shared drive or a notice display, and usually there is no time to install an editor or rebuild the document as slides.",
+      "items": [
+        {
+          "title": "Teachers",
+          "body": "A handout or a worksheet set becomes a video that can be played in class or sent home, with pages held long enough to read and quiet pages skipped."
+        },
+        {
+          "title": "Teams",
+          "body": "An internal manual or a customer document can become a short video without the file ever going to a conversion site, which is what makes it usable for material that should not leave the organisation."
+        },
+        {
+          "title": "Anyone without software to install",
+          "body": "Nothing is installed and nothing is signed into. The work happens in the browser window you already have open."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What it does and does not do",
+      "body": "The tool is deliberately narrow, and the limits are worth knowing before you start rather than after.",
+      "items": [
+        {
+          "title": "Pages are used as they are",
+          "body": "There is no rewriting, no text editing and no re-layout. A PDF page becomes a frame of the video exactly as it renders, so a page with a typo in it will still have that typo."
+        },
+        {
+          "title": "The export is a real MP4",
+          "body": "The download is an H.264 MP4, and when narration is added the audio is AAC inside the same file. It is not a renamed container or a placeholder."
+        },
+        {
+          "title": "Codec support is checked first",
+          "body": "Browsers differ in what they can encode. The tool checks before encoding and says so if your browser cannot manage the export, instead of failing partway through."
+        },
+        {
+          "title": "What it is not",
+          "body": "It does not write a script, generate a voice or build a presenter video. If you need a PDF narrated by a synthetic voice rather than by a recording you already have, this is a different job."
+        }
+      ]
+    },
+    {
+      "id": "help",
+      "title": "If something goes wrong",
+      "body": "The [support page](/support/) covers the errors the tool can report and what to try for each one. If your question is not answered there, the [contact page](/contact/) is the way to reach the people who run the site, and it tells you what to include so we can reproduce what you saw."
+    },
+    {
+      "id": "close",
+      "title": "What it is for",
+      "body": "This site exists to do one thing well: take a PDF you already have and give you back a video of its pages, in the order and at the pace you choose, without the file leaving your device. Ready to try it? [Open the converter](/). If you have a question first, [get help](/support/). How your file is handled is set out on the [privacy page](/privacy/), and the rules for using the tool are on the [terms page](/terms/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a limit on file size or page count?",
+      "answer": "No number is published here. Because rendering and encoding happen in your browser, what a practical file looks like depends on the device and the browser you are using rather than on a site allowance."
+    },
+    {
+      "question": "Do I need to create an account or sign in?",
+      "answer": "No. There is nothing to sign into, and no profile is stored for you. Open the page, drop the file, export."
+    },
+    {
+      "question": "Will the finished video work on a phone or a TV?",
+      "answer": "The export is an H.264 MP4, with AAC audio when narration is added, which is the pair of formats most players accept. If your player refuses it, the [support page](/support/) lists the checks worth making first."
+    },
+    {
+      "question": "Can I use a recording I made myself as the narration?",
+      "answer": "Yes, if it is an MP3 or WAV file on your device. It is read locally like the PDF, and the tool tells you beforehand whether it will fit the video to the audio or trim the audio, and by how many seconds."
+    },
+    {
+      "question": "Is the tool free, and will it stay that way?",
+      "answer": "It is free, with no paid plan to ask about. There is no account and no checkout because there is nothing being sold."
+    }
+  ]
+}

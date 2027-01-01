@@ -36,7 +36,7 @@
     {
       "id": "before-you-write",
       "title": "Check the basics first",
-      "body": "Most failures have a known cause. Make sure you use a current desktop browser such as Chrome or Edge: the work runs in your browser, and older browsers lack the codecs an H.264 export needs. Try the built-in sample PDF once: if the sample converts but your file does not, the problem is in the file, and your message should say so."
+      "body": "Most failures have a known cause. Make sure you use a current desktop browser such as Chrome or Edge: the work runs in your browser, and older browsers lack the codecs an H.264 export needs. Try the built-in sample PDF once: if the sample converts but your file does not, the problem is in the file, and your message should say so. For what the tool does and how it renders your file, see the [about page](/about/)."
     }
   ],
   "schema": {
